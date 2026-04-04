@@ -1,0 +1,7 @@
+{
+  "name": "belajar",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

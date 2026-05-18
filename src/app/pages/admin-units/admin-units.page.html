@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title style="font-weight: 600;">DWELLFLOW — Kelola Unit Properti</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="primary" fill="solid" (click)="openTambahModal()" style="font-weight: 600;">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Tambah Unit Baru
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="--background: #f4f5f8;">
+
+  <div style="margin-bottom: 20px;">
+    <h2 style="font-weight: 700; color: #222428; margin: 0;">Daftar Master Unit</h2>
+    <p style="color: #666; margin: 5px 0 0 0;">Manajemen data kos dan kontrakan, atur tipe hunian, harga sewa bulanan, dan status ketersediaan.</p>
+  </div>
+
+  <ion-card style="margin: 0; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow: auto;">
+    <ion-grid class="ion-no-padding">
+      
+      <ion-row style="background: #222428; color: #fff; font-weight: 600; padding: 12px 8px; font-size: 0.95rem;">
+        <ion-col size="3">Nama Unit</ion-col>
+        <ion-col size="3">Tipe Properti</ion-col>
+        <ion-col size="2.5">Harga Sewa / Bulan</ion-col>
+        <ion-col size="1.5">Status</ion-col>
+        <ion-col size="2" class="ion-text-center">Aksi</ion-col>
+      </ion-row>
+
+      <ion-row *ngFor="let unit of daftarUnit" style="padding: 12px 8px; border-bottom: 1px solid #e0e0e0; align-items: center; background: #fff;">
+        <ion-col size="3" style="font-weight: 600; color: #222;">{{ unit.nama }}</ion-col>
+        <ion-col size="3">
+          <ion-badge color="medium" mode="ios">{{ unit.tipe }}</ion-badge>
+        </ion-col>
+        <ion-col size="2.5" style="font-weight: 600; color: #3880ff;">
+          Rp {{ unit.harga | number:'1.0-0' }}
+        </ion-col>
+        <ion-col size="1.5">
+          <ion-badge [color]="unit.status === 'available' ? 'success' : 'danger'" mode="ios">
+            {{ unit.status === 'available' ? 'Available' : 'Occupied' }}
+          </ion-badge>
+        </ion-col>
+        <ion-col size="2" class="ion-text-center">
+          <ion-button size="small" fill="clear" color="primary" (click)="openEditModal(unit)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button size="small" fill="clear" color="danger" (click)="hapusUnit(unit.id)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+
+    </ion-grid>
+  </ion-card>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>{{ isEditMode ? 'Ubah Data Unit' : 'Tambah Unit Properti Baru' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeModal()" style="font-weight: bold;">Batal</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <ion-list lines="inset">
+          
+          <ion-item style="margin-bottom: 10px;">
+            <ion-label position="stacked" style="font-weight: 600;">Nama / Nomor Unit</ion-label>
+            <ion-input type="text" [(ngModel)]="formUnit.nama" placeholder="Contoh: Kamar Kos 101 atau Rumah Kontrakan A"></ion-input>
+          </ion-item>
+
+          <ion-item style="margin-bottom: 10px;">
+            <ion-label position="stacked" style="font-weight: 600;">Tipe Properti</ion-label>
+            <ion-select [(ngModel)]="formUnit.tipe" placeholder="Pilih Tipe">
+              <ion-select-option value="Kos Premium">Kos Premium</ion-select-option>
+              <ion-select-option value="Kontrakan Bulanan">Kontrakan Bulanan</ion-select-option>
+              <ion-select-option value="Apartemen Studio">Apartemen Studio</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item style="margin-bottom: 10px;">
+            <ion-label position="stacked" style="font-weight: 600;">Harga Sewa Per Bulan (Rp)</ion-label>
+            <ion-input type="number" [(ngModel)]="formUnit.harga" placeholder="Contoh: 1500000"></ion-input>
+          </ion-item>
+
+          <ion-item style="margin-bottom: 15px;">
+            <ion-label position="stacked" style="font-weight: 600;">Status Ketersediaan</ion-label>
+            <ion-select [(ngModel)]="formUnit.status" placeholder="Pilih Status">
+              <ion-select-option value="available">Available (Kosong)</ion-select-option>
+              <ion-select-option value="occupied">Occupied (Terisi)</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+        </ion-list>
+
+        <div class="ion-padding-horizontal" style="margin-top: 20px;">
+          <ion-button expand="block" color="success" style="font-weight: 600;" (click)="simpanUnit()">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            Simpan Data Unit
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

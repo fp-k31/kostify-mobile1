@@ -1,0 +1,241 @@
+ion-content.billing-content {
+  --background: #f0f4f8;
+}
+
+// ── Kartu Info Bank ──
+.bank-card-wrapper { margin-bottom: 4px; }
+.bank-card {
+  background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 8px 24px rgba(13, 71, 161, 0.35);
+
+  .bank-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    ion-icon { font-size: 16px; }
+  }
+  .bank-name {
+    font-size: 0.9em;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 8px;
+  }
+  .bank-norek-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .bank-norek {
+    font-size: 1.6em;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-family: monospace;
+  }
+  .copy-btn {
+    --color: rgba(255,255,255,0.7);
+    --padding-start: 4px;
+    --padding-end: 4px;
+    margin: 0;
+  }
+  .bank-atasnama {
+    font-size: 0.78em;
+    opacity: 0.75;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .bank-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 0.73em;
+    background: rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 8px 10px;
+    opacity: 0.9;
+    ion-icon { flex-shrink: 0; margin-top: 1px; }
+  }
+}
+
+// ── Stat Cards ──
+.stat-card {
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+  ion-icon { font-size: 24px; }
+  .stat-value {
+    font-size: 0.85em;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .stat-label {
+    font-size: 0.65em;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    opacity: 0.75;
+  }
+
+  &.success-card { background: #e8f5e9; color: #2e7d32; }
+  &.warning-card { background: #fff8e1; color: #f57f17; }
+  &.danger-card  { background: #ffebee; color: #c62828; }
+  &.primary-card { background: #e3f2fd; color: #1565c0; }
+}
+
+// ── Filter Chips ──
+.chip-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  &::-webkit-scrollbar { display: none; }
+  ion-chip { flex-shrink: 0; font-size: 0.8em; }
+}
+
+// ── Tagihan Card ──
+.tagihan-list { padding-bottom: 20px; }
+
+.tagihan-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+  border-left: 4px solid transparent;
+  transition: border-color 0.2s;
+
+  &.checking-card {
+    border-left-color: var(--ion-color-warning);
+    background: #fffde7;
+  }
+}
+
+.tagihan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tagihan-tenant {
+  font-weight: 700;
+  font-size: 1em;
+  color: var(--ion-color-dark);
+}
+.tagihan-sub {
+  font-size: 0.78em;
+  color: var(--ion-color-medium);
+  margin-top: 2px;
+}
+.tagihan-nominal {
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--ion-color-dark);
+  margin: 4px 0;
+}
+.tagihan-jatuh-tempo {
+  font-size: 0.76em;
+  color: var(--ion-color-medium);
+  margin-bottom: 10px;
+}
+
+// ── Bukti Section ──
+.bukti-section {
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+
+  .bukti-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+    color: #f57f17;
+    ion-icon { flex-shrink: 0; }
+  }
+}
+
+.bukti-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8em;
+  color: var(--ion-color-dark-shade);
+  margin-bottom: 5px;
+  ion-icon { flex-shrink: 0; font-size: 16px; }
+}
+
+.notif-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76em;
+  color: var(--ion-color-primary);
+  background: rgba(var(--ion-color-primary-rgb), 0.08);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 8px 0;
+  ion-icon { flex-shrink: 0; }
+}
+
+.checking-action {
+  background: rgba(255, 193, 7, 0.12);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.konfirmasi-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  ion-button { flex: 1; }
+}
+
+.success-section {
+  background: rgba(76, 175, 80, 0.08);
+  border: 1px solid rgba(76, 175, 80, 0.25);
+}
+
+.fail-section {
+  background: rgba(244, 67, 54, 0.07);
+  border: 1px solid rgba(244, 67, 54, 0.2);
+}
+
+.unpaid-section {
+  background: #f5f5f5;
+  .bank-reminder {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78em;
+    color: var(--ion-color-medium-shade);
+    margin-bottom: 8px;
+    ion-icon { flex-shrink: 0; }
+  }
+}
+
+// ── Empty State ──
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  ion-icon { font-size: 48px; color: var(--ion-color-medium); }
+  p { color: var(--ion-color-medium); margin-top: 8px; }
+}

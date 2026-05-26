@@ -1,73 +1,38 @@
 <ion-app>
   <ion-split-pane contentId="main-content">
-    
-    <ion-menu contentId="main-content" type="overlay">
+    <ion-menu contentId="main-content">
+
       <ion-header>
-        <ion-toolbar color="dark">
-          <ion-title style="font-weight: bold; letter-spacing: 1px;">
-            <span style="color: #3880ff;">DWELL</span>FLOW
-          </ion-title>
+        <ion-toolbar color="primary">
+          <ion-title>DWELLFLOW</ion-title>
         </ion-toolbar>
       </ion-header>
 
       <ion-content>
-        <ion-list lines="none">
-          <ion-list-header>
-            <ion-label style="color: #888; font-size: 0.8rem; font-weight: bold; letter-spacing: 0.5px;">OPERASIONAL PROPERTI</ion-label>
-          </ion-list-header>
+        <!-- User Info Section -->
+        <div class="menu-user-section">
+          <ion-icon name="person-circle-outline"></ion-icon>
+          <p class="menu-user-name">Administrator</p>
+          <p class="menu-user-role">Property Manager</p>
+        </div>
 
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-dashboard" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="analytics-outline" color="primary"></ion-icon>
-              <ion-label>Dashboard Monitoring</ion-label>
+        <div class="menu-divider"></div>
+
+        <ion-list>
+          <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages">
+            <ion-item [routerLink]="p.url" routerLinkActive="selected" lines="none" detail="false">
+              <ion-icon slot="start" [name]="p.icon"></ion-icon>
+              <ion-label>{{ p.title }}</ion-label>
             </ion-item>
           </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-units" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="business-outline" color="primary"></ion-icon>
-              <ion-label>Kelola Unit Kamar</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-bookings" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="checkbox-outline" color="primary"></ion-icon>
-              <ion-label>Smart Approval Booking</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-billing" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="cash-outline" color="primary"></ion-icon>
-              <ion-label>Automated Billing</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-list-header class="ion-margin-top">
-            <ion-label style="color: #888; font-size: 0.8rem; font-weight: bold; letter-spacing: 0.5px;">LAYANAN & HUBUNGAN TENANT</ion-label>
-          </ion-list-header>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-complaints" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="alert-circle-outline" color="warning"></ion-icon>
-              <ion-label>Komplain Tenant</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item routerLink="/admin-maintenances" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="build-outline" color="warning"></ion-icon>
-              <ion-label>Maintenance Request</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
         </ion-list>
       </ion-content>
+
     </ion-menu>
 
-    <div class="ion-page" id="main-content">
-      <ion-router-outlet></ion-router-outlet>
+    <!-- wrapper: position:relative agar ion-page anak bisa absolute penuh -->
+    <div id="main-content" class="main-content-wrapper">
+      <router-outlet></router-outlet>
     </div>
 
   </ion-split-pane>

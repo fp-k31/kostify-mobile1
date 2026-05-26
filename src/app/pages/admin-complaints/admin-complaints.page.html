@@ -1,13 +1,140 @@
-<ion-header [translucent]="true">
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Komplain &amp; Maintenance</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
   <ion-toolbar>
-    <ion-title>admin-complaints</ion-title>
+    <ion-segment [value]="activeTab" (ionChange)="onTabChange($event)">
+      <ion-segment-button value="komplain">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <ion-label>Komplain</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="maintenance">
+        <ion-icon name="construct-outline"></ion-icon>
+        <ion-label>Maintenance</ion-label>
+      </ion-segment-button>
+    </ion-segment>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin-complaints</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadData()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding-vertical" *ngIf="!isLoading">
+
+    <!-- ══ TAB: KOMPLAIN ══ -->
+    <div *ngIf="activeTab === 'komplain'">
+      <ion-card *ngFor="let k of komplains" class="complaint-card">
+        <ion-card-header>
+          <div class="card-header-row">
+            <div>
+              <ion-card-title>{{ k.judulKomplain }}</ion-card-title>
+              <ion-card-subtitle>{{ k.namaTenant }} — {{ k.nomorUnit }}</ion-card-subtitle>
+            </div>
+            <div class="badge-col">
+              <ion-badge [color]="prioritasColor(k.prioritas)">{{ k.prioritas | uppercase }}</ion-badge>
+              <ion-badge [color]="komplainStatusColor(k.statusKomplain)">{{ komplainStatusLabel(k.statusKomplain) }}</ion-badge>
+            </div>
+          </div>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="deskripsi-text">{{ k.deskripsiDetail }}</p>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <p class="detail-label">Kategori</p>
+                <p class="detail-value">{{ k.kategori | titlecase }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <p class="detail-label">Tanggal</p>
+                <p class="detail-value">{{ k.tanggalDibuat | date:'d MMM y' }}</p>
+              </ion-col>
+              <ion-col size="12" *ngIf="k.ditanganiOleh">
+                <p class="detail-label">Ditangani oleh</p>
+                <p class="detail-value">{{ k.ditanganiOleh }}</p>
+              </ion-col>
+              <ion-col size="12" *ngIf="k.catatanAdmin">
+                <p class="detail-label">Catatan Admin</p>
+                <p class="detail-value">{{ k.catatanAdmin }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-button
+            *ngIf="k.statusKomplain !== 'completed' && k.statusKomplain !== 'rejected'"
+            expand="block" fill="outline" color="primary"
+            (click)="prosesKomplain(k)">
+            <ion-icon slot="start" name="settings-outline"></ion-icon>
+            Proses Komplain
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- ══ TAB: MAINTENANCE ══ -->
+    <div *ngIf="activeTab === 'maintenance'">
+      <ion-card *ngFor="let m of maintenances" class="maintenance-card">
+        <ion-card-header>
+          <div class="card-header-row">
+            <div>
+              <ion-card-title>{{ m.judulMaintenance }}</ion-card-title>
+              <ion-card-subtitle>{{ m.namaTenant }} — {{ m.nomorUnit }}</ion-card-subtitle>
+            </div>
+            <div class="badge-col">
+              <ion-badge [color]="prioritasColor(m.prioritas)">{{ m.prioritas | uppercase }}</ion-badge>
+              <ion-badge [color]="maintenanceStatusColor(m.statusMaintenance)">{{ maintenanceStatusLabel(m.statusMaintenance) }}</ion-badge>
+            </div>
+          </div>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="deskripsi-text">{{ m.deskripsiKerusakan }}</p>
+          <ion-grid>
+            <ion-row>
+              <ion-col size="6">
+                <p class="detail-label">Kategori</p>
+                <p class="detail-value">{{ m.kategoriMaintenance | titlecase }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <p class="detail-label">Tgl Request</p>
+                <p class="detail-value">{{ m.tanggalRequest | date:'d MMM y' }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="m.jadwalPerbaikan">
+                <p class="detail-label">Jadwal</p>
+                <p class="detail-value">{{ m.jadwalPerbaikan | date:'d MMM y' }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="m.teknisiPenanggungJawab">
+                <p class="detail-label">Teknisi</p>
+                <p class="detail-value">{{ m.teknisiPenanggungJawab }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="m.estimasiBiaya">
+                <p class="detail-label">Est. Biaya</p>
+                <p class="detail-value">Rp {{ m.estimasiBiaya | number }}</p>
+              </ion-col>
+              <ion-col size="6" *ngIf="m.biayaAktual">
+                <p class="detail-label">Biaya Aktual</p>
+                <p class="detail-value">Rp {{ m.biayaAktual | number }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-button
+            *ngIf="m.statusMaintenance !== 'completed' && m.statusMaintenance !== 'cancelled'"
+            expand="block" fill="outline" color="tertiary"
+            (click)="prosesMaintenance(m)">
+            <ion-icon slot="start" name="construct-outline"></ion-icon>
+            Proses Maintenance
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+  </div>
+
+  <!-- Skeleton Loading -->
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:160px;border-radius:12px;margin-bottom:12px;" *ngFor="let i of [1,2]"></ion-skeleton-text>
+  </div>
 </ion-content>

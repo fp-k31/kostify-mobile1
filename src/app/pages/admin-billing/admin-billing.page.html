@@ -1,13 +1,189 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>admin-billing</ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Manajemen Pembayaran</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh-outline"></ion-icon></ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin-billing</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="billing-content">
+  <div *ngIf="!isLoading">
+
+    <!-- ══ KARTU INFO REKENING BANK ══ -->
+    <div class="bank-card-wrapper ion-padding-horizontal" style="padding-top:16px">
+      <div class="bank-card">
+        <div class="bank-card-header">
+          <ion-icon name="business-outline"></ion-icon>
+          <span>Rekening Pembayaran Sewa</span>
+        </div>
+        <div class="bank-name">{{ bankInfo?.namaBank }}</div>
+        <div class="bank-norek-row">
+          <span class="bank-norek">{{ bankInfo?.nomorRekening }}</span>
+          <ion-button fill="clear" size="small" (click)="copyNorek()" class="copy-btn">
+            <ion-icon slot="icon-only" name="copy-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <div class="bank-atasnama">a.n. {{ bankInfo?.atasNama }}</div>
+        <div class="bank-note">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Tenant wajib transfer sesuai nominal tagihan &amp; menyertakan bukti bayar.
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RINGKASAN KEUANGAN ══ -->
+    <ion-grid class="ion-padding-horizontal" *ngIf="ringkasan">
+      <ion-row>
+        <ion-col size="6" size-md="3">
+          <div class="stat-card success-card">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <div class="stat-value">{{ formatRupiah(ringkasan.totalSudahDibayar) }}</div>
+            <div class="stat-label">Total Lunas</div>
+          </div>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <div class="stat-card warning-card">
+            <ion-icon name="hourglass-outline"></ion-icon>
+            <div class="stat-value">{{ formatRupiah(ringkasan.totalBelumDibayar) }}</div>
+            <div class="stat-label">Belum Bayar</div>
+          </div>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <div class="stat-card danger-card">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <div class="stat-value">{{ formatRupiah(ringkasan.totalOverdue) }}</div>
+            <div class="stat-label">Jatuh Tempo</div>
+          </div>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <div class="stat-card primary-card">
+            <ion-icon name="receipt-outline"></ion-icon>
+            <div class="stat-value">{{ ringkasan.jumlahTransaksiBulanIni }}</div>
+            <div class="stat-label">Terkonfirmasi</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- ══ FILTER CHIPS ══ -->
+    <div class="chip-bar ion-padding-horizontal">
+      <ion-chip
+        *ngFor="let f of filters"
+        [color]="activeFilter === f.value ? f.color : 'light'"
+        [outline]="activeFilter !== f.value"
+        (click)="applyFilter(f.value)">
+        {{ f.label }}
+      </ion-chip>
+    </div>
+
+    <!-- ══ DAFTAR TAGIHAN ══ -->
+    <div class="tagihan-list ion-padding-horizontal">
+
+      <div *ngFor="let t of filtered" class="tagihan-card" [class.checking-card]="t.statusPembayaran === 'checking'">
+
+        <!-- Header kartu -->
+        <div class="tagihan-header">
+          <div class="tagihan-info">
+            <div class="tagihan-tenant">{{ t.namaTenant }}</div>
+            <div class="tagihan-sub">{{ t.nomorUnit }} &mdash; {{ t.periodeTagihan }}</div>
+          </div>
+          <ion-badge [color]="statusColor(t.statusPembayaran)">{{ statusLabel(t.statusPembayaran) }}</ion-badge>
+        </div>
+
+        <!-- Nominal -->
+        <div class="tagihan-nominal">{{ formatRupiah(t.jumlahTagihan) }}</div>
+        <div class="tagihan-jatuh-tempo">Jatuh Tempo: {{ t.tanggalJatuhTempo | date:'d MMMM y' }}</div>
+
+        <!-- ── SEKSI: CHECKING ADMIN ── tanda butuh aksi -->
+        <div *ngIf="t.statusPembayaran === 'checking'" class="bukti-section checking-action">
+          <div class="bukti-title">
+            <ion-icon name="document-attach-outline" color="warning"></ion-icon>
+            Bukti Pembayaran Diterima — Menunggu Konfirmasi Admin
+          </div>
+          <div class="bukti-detail-row">
+            <ion-icon name="person-outline"></ion-icon>
+            <span>Pengirim: <strong>{{ t.namaPengirim }}</strong></span>
+          </div>
+          <div class="bukti-detail-row">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>Dikirim: {{ t.tanggalSubmit | date:'d MMM y, HH:mm' }}</span>
+          </div>
+          <div class="bukti-detail-row">
+            <ion-icon name="image-outline"></ion-icon>
+            <span>File: {{ t.buktiBayarNama }}</span>
+          </div>
+          <div class="notif-info">
+            <ion-icon name="notifications-outline" color="primary"></ion-icon>
+            Notifikasi sudah terkirim ke Admin via Telegram &amp; Email
+          </div>
+          <!-- TOMBOL KONFIRMASI -->
+          <div class="konfirmasi-buttons">
+            <ion-button expand="block" color="success" (click)="terima(t)">
+              <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+              Konfirmasi Lunas
+            </ion-button>
+            <ion-button expand="block" color="danger" fill="outline" (click)="tolak(t)">
+              <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+              Tolak Bukti
+            </ion-button>
+          </div>
+        </div>
+
+        <!-- ── SEKSI: LUNAS (success) ── -->
+        <div *ngIf="t.statusPembayaran === 'success'" class="bukti-section success-section">
+          <div class="bukti-detail-row">
+            <ion-icon name="checkmark-done-outline" color="success"></ion-icon>
+            <span>Dikonfirmasi oleh <strong>{{ t.dikonfirmasiOleh }}</strong> pada {{ t.tanggalKonfirmasi | date:'d MMM y' }}</span>
+          </div>
+          <div *ngIf="t.buktiBayarNama" class="bukti-detail-row">
+            <ion-icon name="image-outline" color="success"></ion-icon>
+            <span>Bukti: {{ t.buktiBayarNama }}</span>
+          </div>
+        </div>
+
+        <!-- ── SEKSI: DITOLAK (fail) ── -->
+        <div *ngIf="t.statusPembayaran === 'fail'" class="bukti-section fail-section">
+          <div class="bukti-detail-row">
+            <ion-icon name="close-circle-outline" color="danger"></ion-icon>
+            <span>Ditolak: <strong>{{ t.alasanDitolak }}</strong></span>
+          </div>
+          <div class="bukti-detail-row">
+            <ion-icon name="time-outline" color="danger"></ion-icon>
+            <span>{{ t.tanggalKonfirmasi | date:'d MMM y' }} oleh {{ t.dikonfirmasiOleh }}</span>
+          </div>
+        </div>
+
+        <!-- ── SEKSI: BELUM BAYAR / OVERDUE ── Tombol Simulasi Kirim Bukti -->
+        <div *ngIf="t.statusPembayaran === 'unpaid' || t.statusPembayaran === 'overdue'"
+             class="bukti-section unpaid-section">
+          <div class="bank-reminder">
+            <ion-icon name="card-outline"></ion-icon>
+            Transfer ke BCA <strong>{{ bankInfo?.nomorRekening }}</strong> a.n. {{ bankInfo?.atasNama }}
+          </div>
+          <ion-button expand="block" color="warning" fill="outline" size="small"
+                      (click)="simulasiTenantKirimBukti(t)">
+            <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+            [Simulasi] Tenant Kirim Bukti Bayar
+          </ion-button>
+        </div>
+
+      </div><!-- /tagihan-card -->
+
+      <div class="empty-state" *ngIf="filtered.length === 0">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <p>Tidak ada tagihan untuk filter ini.</p>
+      </div>
+
+    </div><!-- /tagihan-list -->
+
+  </div><!-- /if !isLoading -->
+
+  <!-- Skeleton Loading -->
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:120px;border-radius:16px;margin-bottom:16px;"></ion-skeleton-text>
+    <ion-skeleton-text animated style="height:80px;border-radius:12px;margin-bottom:12px;" *ngFor="let i of [1,2,3]"></ion-skeleton-text>
+  </div>
+
 </ion-content>

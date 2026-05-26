@@ -1,0 +1,23 @@
+.dashboard-container { 
+  padding: 20px; 
+  background-color: #ffffff; 
+}
+
+.card { 
+  background: #ffffff; 
+  border: 1px solid #e0e0e0; /* Border tipis untuk kesan rapi */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Bayangan halus */
+  padding: 20px; 
+  border-radius: 12px; 
+}
+
+.price { 
+  color: #3880ff; /* Warna biru primer agar kontras */
+  font-weight: bold; 
+}
+
+button { 
+  background: #f4f5f8; 
+  color: #000000; 
+  border: 1px solid #ddd;
+}

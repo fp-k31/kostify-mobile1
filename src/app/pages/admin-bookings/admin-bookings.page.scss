@@ -1,0 +1,56 @@
+ion-content {
+  --background: #f0f4f8;
+}
+
+.booking-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  margin: 8px 12px;
+}
+
+.booking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  ion-card-title { font-size: 1.05em; font-weight: 700; }
+  ion-card-subtitle { font-size: 0.85em; margin-top: 2px; }
+}
+
+.booking-detail-grid {
+  padding: 0;
+  margin: 8px 0;
+  .detail-label {
+    font-size: 0.72em;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 0.3px;
+  }
+  .detail-value {
+    font-size: 0.88em;
+    font-weight: 600;
+    margin: 2px 0 8px;
+    color: var(--ion-color-dark);
+  }
+}
+
+.catatan-text, .alasan-text, .approved-text {
+  font-size: 0.82em;
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  ion-icon { flex-shrink: 0; }
+}
+
+.alasan-text   { color: var(--ion-color-danger); }
+.approved-text { color: var(--ion-color-success); }
+.catatan-text  { color: var(--ion-color-medium); }
+
+.approval-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  ion-button { flex: 1; }
+}

@@ -1,2 +1,20 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Warna Utama */
+  --ion-color-primary: #3880ff;
+  
+  /* Latar Belakang Putih Total */
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+
+  /* Warna Teks Hitam agar kontras di latar putih */
+  --ion-text-color: #000000;
+  --ion-text-color-rgb: 0, 0, 0;
+
+  /* Card berwarna abu-abu sangat muda/bersih */
+  --ion-card-background: #f4f5f8;
+  --ion-item-background: #ffffff;
+}
+
+body {
+  background-color: #ffffff;
+}

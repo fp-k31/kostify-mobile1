@@ -1,13 +1,84 @@
-<ion-header [translucent]="true">
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Data Booking Ruko</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
   <ion-toolbar>
-    <ion-title>admin-bookings</ion-title>
+    <ion-segment [value]="activeSegment" (ionChange)="onSegmentChange($event)" scrollable="true">
+      <ion-segment-button *ngFor="let seg of segments" [value]="seg.value">
+        <ion-label>{{ seg.label }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin-bookings</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadData()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="!isLoading">
+    <ion-list>
+      <ion-card *ngFor="let b of filtered" class="booking-card">
+        <ion-card-header>
+          <div class="booking-header">
+            <div>
+              <ion-card-title>{{ b.nomorUnit }}</ion-card-title>
+              <ion-card-subtitle>{{ b.namaTenant }}</ion-card-subtitle>
+            </div>
+            <ion-badge [color]="statusColor(b.statusBooking)">{{ statusLabel(b.statusBooking) }}</ion-badge>
+          </div>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-grid class="booking-detail-grid">
+            <ion-row>
+              <ion-col size="6">
+                <p class="detail-label">Mulai Sewa</p>
+                <p class="detail-value">{{ b.tanggalMulaiSewa | date:'d MMM y' }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <p class="detail-label">Akhir Sewa</p>
+                <p class="detail-value">{{ b.tanggalAkhirSewa | date:'d MMM y' }}</p>
+              </ion-col>
+              <ion-col size="6">
+                <p class="detail-label">Durasi</p>
+                <p class="detail-value">{{ b.durasiSewa }} bulan</p>
+              </ion-col>
+              <ion-col size="6">
+                <p class="detail-label">Tgl Booking</p>
+                <p class="detail-value">{{ b.tanggalBooking | date:'d MMM y' }}</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <p *ngIf="b.catatanTenant" class="catatan-text"><ion-icon name="chatbubble-outline"></ion-icon> {{ b.catatanTenant }}</p>
+          <p *ngIf="b.alasanPenolakan" class="alasan-text"><ion-icon name="close-circle-outline" color="danger"></ion-icon> {{ b.alasanPenolakan }}</p>
+          <p *ngIf="b.disetujuiOleh" class="approved-text"><ion-icon name="checkmark-circle-outline" color="success"></ion-icon> Disetujui oleh {{ b.disetujuiOleh }}</p>
+
+          <!-- Tombol Approval hanya untuk booking Pending -->
+          <div *ngIf="b.statusBooking === 'pending'" class="approval-buttons">
+            <ion-button expand="block" color="success" fill="outline" (click)="approve(b)">
+              <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+              Approve
+            </ion-button>
+            <ion-button expand="block" color="danger" fill="outline" (click)="reject(b)">
+              <ion-icon slot="start" name="close-circle"></ion-icon>
+              Tolak
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+
+    <div class="ion-padding ion-text-center" *ngIf="filtered.length === 0">
+      <ion-icon name="calendar-outline" style="font-size:48px;color:var(--ion-color-medium)"></ion-icon>
+      <p>Tidak ada booking untuk segmen ini.</p>
+    </div>
+  </div>
+
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:180px;border-radius:12px;margin-bottom:12px;" *ngFor="let i of [1,2]"></ion-skeleton-text>
+  </div>
 </ion-content>

@@ -1,91 +1,141 @@
-<ion-header [translucent]="true" class="ion-no-border dashboard-header">
-  <ion-toolbar color="white">
+<ion-header>
+  <ion-toolbar color="primary">
     <ion-buttons slot="start">
-  <ion-menu-button color="dark"></ion-menu-button>
-</ion-buttons>
-    <ion-title class="dashboard-title">DWELLFLOW</ion-title>
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard Utama</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="dashboard-content">
-  <div class="welcome-section">
-    <h1>Ringkasan Operasional</h1>
-    <p>Pantau aktivitas okupansi, invoicing otomatis, dan persetujuan tugas dalam satu panel pintar.</p>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadData()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding" *ngIf="!isLoading && stats">
+
+    <!-- ── STAT CARDS ── -->
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="business" color="primary"></ion-icon>
+              <div class="stat-value">{{ stats.totalUnit }}</div>
+              <div class="stat-label">Total Unit</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="checkmark-circle" color="success"></ion-icon>
+              <div class="stat-value">{{ stats.unitTersewa }}</div>
+              <div class="stat-label">Tersewa</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="home" color="warning"></ion-icon>
+              <div class="stat-value">{{ stats.unitKosong }}</div>
+              <div class="stat-label">Kosong</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="wallet" color="tertiary"></ion-icon>
+              <div class="stat-value">{{ formatRupiah(stats.totalPendapatan) }}</div>
+              <div class="stat-label">Pendapatan</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="time" color="warning"></ion-icon>
+              <div class="stat-value">{{ stats.bookingMenungguApproval }}</div>
+              <div class="stat-label">Booking Pending</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="receipt" color="danger"></ion-icon>
+              <div class="stat-value">{{ stats.tagihanBelumDibayar }}</div>
+              <div class="stat-label">Tagihan Unpaid</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="alert-circle" color="warning"></ion-icon>
+              <div class="stat-value">{{ stats.komplainAktif }}</div>
+              <div class="stat-label">Komplain Aktif</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6" size-md="3">
+          <ion-card class="stat-card">
+            <ion-card-content>
+              <ion-icon name="construct" color="medium"></ion-icon>
+              <div class="stat-value">{{ stats.maintenanceBerjalan }}</div>
+              <div class="stat-label">Maintenance</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- ── CHART ── -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Status Unit</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div style="max-width: 280px; margin: 0 auto;">
+          <canvas #unitChart></canvas>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- ── AKTIVITAS TERBARU ── -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Aktivitas Terbaru</ion-card-title>
+      </ion-card-header>
+      <ion-list lines="inset">
+        <ion-item *ngFor="let act of recentActivities">
+          <ion-avatar slot="start">
+            <ion-icon [name]="getActivityIcon(act.tipe)" [color]="getActivityColor(act.tipe)" style="font-size:28px;width:100%;height:100%;"></ion-icon>
+          </ion-avatar>
+          <ion-label>
+            <h3>{{ act.deskripsi }}</h3>
+            <p>{{ act.waktu | date:'d MMM y, HH:mm' }}</p>
+          </ion-label>
+          <ion-badge slot="end" [color]="getActivityColor(act.tipe)">{{ act.status }}</ion-badge>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
   </div>
 
-  <ion-grid class="ion-no-padding">
-    <ion-row>
-      <ion-col size="12" size-md="6" size-lg="3">
-        <ion-card class="stat-card card-blue">
-          <ion-card-content>
-            <div class="card-header-wrapper">
-              <span class="card-label">TOTAL UNIT PROPERTI</span>
-              <div class="icon-circle">
-                <ion-icon name="business-outline"></ion-icon>
-              </div>
-            </div>
-            <h1 class="card-value">{{ ringkasan.totalUnit }} <span class="unit-text">Unit</span></h1>
-            <div class="card-footer">
-              <span class="sub-stat"><ion-icon name="bed-outline"></ion-icon> {{ ringkasan.unitTerisi }} Terisi</span>
-              <span class="divider">|</span>
-              <span class="sub-stat"><ion-icon name="checkmark-circle-outline"></ion-icon> {{ ringkasan.unitTersedia }} Tersedia</span>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-
-      <ion-col size="12" size-md="6" size-lg="3">
-        <ion-card class="stat-card card-amber">
-          <ion-card-content>
-            <div class="card-header-wrapper">
-              <span class="card-label">SMART APPROVAL</span>
-              <div class="icon-circle">
-                <ion-icon name="time-outline"></ion-icon>
-              </div>
-            </div>
-            <h1 class="card-value">{{ ringkasan.smartApproval }} <span class="unit-text">Pending</span></h1>
-            <div class="card-footer">
-              <span class="sub-text">Butuh persetujuan berkas</span>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-
-      <ion-col size="12" size-md="6" size-lg="3">
-        <ion-card class="stat-card card-red">
-          <ion-card-content>
-            <div class="card-header-wrapper">
-              <span class="card-label">AUTOMATED BILLING</span>
-              <div class="icon-circle">
-                <ion-icon name="wallet-outline"></ion-icon>
-              </div>
-            </div>
-            <h1 class="card-value"><span class="currency">Rp</span> {{ ringkasan.automatedBilling | number:'1.0-0' }}</h1>
-            <div class="card-footer">
-              <span class="sub-text">Tagihan bulan berjalan</span>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-
-      <ion-col size="12" size-md="6" size-lg="3">
-        <ion-card class="stat-card card-green">
-          <ion-card-content>
-            <div class="card-header-wrapper">
-              <span class="card-label">TUGAS & KELUHAN</span>
-              <div class="icon-circle">
-                <ion-icon name="build-outline"></ion-icon>
-              </div>
-            </div>
-            <h1 class="card-value">{{ ringkasan.tugasAktif }} <span class="unit-text">Aktif</span></h1>
-            <div class="card-footer">
-              <span class="sub-stat">{{ ringkasan.perbaikanTeknis }} Teknis</span>
-              <span class="divider">|</span>
-              <span class="sub-stat">{{ ringkasan.komplain }} Komplain</span>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+  <!-- Loading skeleton -->
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:80px;border-radius:8px;margin-bottom:12px;"></ion-skeleton-text>
+    <ion-skeleton-text animated style="height:80px;border-radius:8px;margin-bottom:12px;"></ion-skeleton-text>
+    <ion-skeleton-text animated style="height:200px;border-radius:8px;"></ion-skeleton-text>
+  </div>
 </ion-content>

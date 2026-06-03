@@ -1,15 +1,188 @@
-<ion-content class="ion-padding">
-  <h2>Kelola Unit Kamar</h2>
-  <ion-card *ngFor="let unit of daftarUnit" style="margin-bottom: 20px;">
-    <ion-card-content>
-      <h3>{{ unit.nama }}</h3>
-      <p><strong>Harga Sewa:</strong></p>
-      <ul>
-        <li>Harian: {{ unit.sewa.harian | currency:'IDR':'symbol':'1.0-0' }}</li>
-        <li>Bulanan: {{ unit.sewa.bulanan | currency:'IDR':'symbol':'1.0-0' }}</li>
-      </ul>
-      <p><strong>Harga Jual:</strong> {{ unit.jual | currency:'IDR':'symbol':'1.0-0' }}</p>
-      <ion-button (click)="editUnit(unit)">Edit Unit</ion-button>
-    </ion-card-content>
-  </ion-card>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Manajemen Unit</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh-outline"></ion-icon></ion-button>
+      <ion-button (click)="openAdd()" id="btn-tambah-unit">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="units-content">
+
+  <div *ngIf="!isLoading">
+
+    <!-- ══ SUMMARY STATS ══ -->
+    <ion-grid class="stats-grid">
+      <ion-row>
+        <ion-col size="3">
+          <div class="mini-stat total">
+            <div class="mini-val">{{ totalUnit }}</div>
+            <div class="mini-lbl">Total</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="mini-stat available">
+            <div class="mini-val">{{ unitTersedia }}</div>
+            <div class="mini-lbl">Tersedia</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="mini-stat occupied">
+            <div class="mini-val">{{ unitTersewa }}</div>
+            <div class="mini-lbl">Tersewa</div>
+          </div>
+        </ion-col>
+        <ion-col size="3">
+          <div class="mini-stat maint">
+            <div class="mini-val">{{ unitMaintenance }}</div>
+            <div class="mini-lbl">Mainten.</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- ══ FILTER CHIPS ══ -->
+    <div class="chip-bar">
+      <ion-chip
+        *ngFor="let f of filterOptions"
+        [color]="activeFilter === f.value ? f.color : 'light'"
+        [outline]="activeFilter !== f.value"
+        (click)="applyFilter(f.value)">
+        {{ f.label }}
+      </ion-chip>
+    </div>
+
+    <!-- ══ UNIT CARDS ══ -->
+    <div class="unit-list ion-padding-horizontal">
+      <div *ngFor="let u of filtered" class="unit-card">
+
+        <div class="unit-card-header">
+          <div>
+            <div class="unit-nomor">{{ u.nomorUnit }}</div>
+            <div class="unit-tipe">{{ u.tipeUnit }}</div>
+          </div>
+          <ion-badge [color]="statusColor(u.statusUnit)">{{ statusLabel(u.statusUnit) }}</ion-badge>
+        </div>
+
+        <div class="unit-details">
+          <div class="detail-row">
+            <ion-icon name="expand-outline"></ion-icon>
+            <span>{{ u.luasM2 }} m² &bull; Lantai {{ u.lantai }}</span>
+          </div>
+          <div class="detail-row price-row">
+            <ion-icon name="cash-outline"></ion-icon>
+            <span class="price-val">{{ formatRupiah(u.hargaSewa) }}<small>/bln</small></span>
+          </div>
+          <div class="fasilitas-row" *ngIf="u.fasilitas.length">
+            <ion-chip *ngFor="let f of u.fasilitas" class="fasilitas-chip" outline="true" color="medium">{{ f }}</ion-chip>
+          </div>
+          <p class="unit-deskripsi" *ngIf="u.deskripsi">{{ u.deskripsi }}</p>
+        </div>
+
+        <div class="unit-actions">
+          <ion-button fill="outline" color="primary" size="small" (click)="openEdit(u)">
+            <ion-icon slot="start" name="create-outline"></ion-icon>Edit
+          </ion-button>
+          <ion-button fill="outline" color="danger" size="small" (click)="hapus(u)"
+            [disabled]="u.statusUnit === 'occupied'">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>Hapus
+          </ion-button>
+        </div>
+
+      </div>
+
+      <div class="empty-state" *ngIf="filtered.length === 0">
+        <ion-icon name="business-outline"></ion-icon>
+        <p>Tidak ada unit untuk filter ini.</p>
+        <ion-button fill="outline" color="primary" (click)="openAdd()">+ Tambah Unit</ion-button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Skeleton -->
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:60px;border-radius:12px;margin-bottom:12px;"></ion-skeleton-text>
+    <ion-skeleton-text animated style="height:140px;border-radius:12px;margin-bottom:10px;" *ngFor="let i of [1,2,3]"></ion-skeleton-text>
+  </div>
+
+  <!-- FAB -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="openAdd()" id="fab-tambah-unit">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
 </ion-content>
+
+<!-- ══ OVERLAY FORM (pengganti ion-modal) ══ -->
+<div class="overlay-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+<div class="overlay-sheet" *ngIf="showModal">
+
+  <!-- Header -->
+  <div class="overlay-header">
+    <span class="overlay-title">{{ isEditing ? '✏️ Edit Unit' : '➕ Tambah Unit Baru' }}</span>
+    <button class="overlay-close" (click)="closeModal()">✕</button>
+  </div>
+
+  <!-- Form Body -->
+  <div class="overlay-body">
+
+    <div class="form-group">
+      <label class="form-label">Nomor Unit <span class="req">*</span></label>
+      <input class="form-input" [(ngModel)]="form.nomorUnit" placeholder="Contoh: Kamar 01" id="input-nomor-unit" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tipe Unit <span class="req">*</span></label>
+      <select class="form-input" [(ngModel)]="form.tipeUnit" id="select-tipe-unit">
+        <option value="" disabled>Pilih tipe</option>
+        <option *ngFor="let t of tipeOptions" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Harga Sewa / Bulan (Rp) <span class="req">*</span></label>
+      <input class="form-input" type="number" [(ngModel)]="form.hargaSewa" placeholder="Contoh: 600000" id="input-harga-sewa" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Luas (m²)</label>
+      <input class="form-input" type="number" [(ngModel)]="form.luasM2" placeholder="Contoh: 12" id="input-luas" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Status Unit</label>
+      <select class="form-input" [(ngModel)]="form.statusUnit" id="select-status-unit">
+        <option value="available">Tersedia</option>
+        <option value="occupied">Tersewa</option>
+        <option value="maintenance">Maintenance</option>
+        <option value="reserved">Reserved</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Fasilitas (pisahkan dengan koma)</label>
+      <input class="form-input" [(ngModel)]="form.fasilitasStr"
+        placeholder="Kasur, Lemari, Kipas Angin, WiFi, Kamar Mandi Dalam" id="input-fasilitas" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Deskripsi</label>
+      <textarea class="form-input form-textarea" [(ngModel)]="form.deskripsi"
+        placeholder="Keterangan tambahan unit..." rows="3" id="input-deskripsi"></textarea>
+    </div>
+
+    <div class="overlay-actions">
+      <button class="btn-save" (click)="save()" id="btn-save-unit">
+        {{ isEditing ? '💾 Simpan Perubahan' : '+ Tambah Unit' }}
+      </button>
+      <button class="btn-cancel" (click)="closeModal()">Batal</button>
+    </div>
+
+  </div>
+</div>

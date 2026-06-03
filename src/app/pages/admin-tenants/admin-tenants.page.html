@@ -1,0 +1,142 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
+    <ion-title>Data Tenant</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh-outline"></ion-icon></ion-button>
+      <ion-button (click)="openAdd()"><ion-icon slot="icon-only" name="person-add-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Cari nama, email, jenis usaha..."
+      (ionInput)="onSearch($event)"
+      debounce="300"
+      animated="true"
+      id="searchbar-tenant">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="tenants-content">
+
+  <div *ngIf="!isLoading">
+
+    <!-- ══ SUMMARY ══ -->
+    <div class="summary-bar ion-padding-horizontal">
+      <div class="summary-chip">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>{{ totalTenant }} Tenant Terdaftar</span>
+      </div>
+    </div>
+
+    <!-- ══ TENANT LIST ══ -->
+    <div class="tenant-list ion-padding-horizontal">
+
+      <div *ngFor="let t of filtered" class="tenant-card">
+        <div class="tenant-avatar">{{ t.namaLengkap.charAt(0).toUpperCase() }}</div>
+        <div class="tenant-info">
+          <div class="tenant-name">{{ t.namaLengkap }}</div>
+          <div class="tenant-meta">
+            <ion-icon name="mail-outline"></ion-icon> {{ t.email }}
+          </div>
+          <div class="tenant-meta">
+            <ion-icon name="call-outline"></ion-icon> {{ t.noTelepon }}
+          </div>
+          <div class="tenant-meta" *ngIf="t.jenisUsaha">
+            <ion-icon name="storefront-outline"></ion-icon> {{ t.jenisUsaha }}
+          </div>
+          <div class="tenant-meta">
+            <ion-icon name="calendar-outline"></ion-icon> Daftar: {{ formatDate(t.tanggalDaftar) }}
+          </div>
+          <div class="tenant-meta small" *ngIf="t.alamatDomisili">
+            <ion-icon name="location-outline"></ion-icon> {{ t.alamatDomisili }}
+          </div>
+        </div>
+        <div class="tenant-card-actions">
+          <ion-button fill="clear" color="primary" size="small" (click)="openEdit(t)">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" size="small" (click)="hapus(t)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filtered.length === 0">
+        <ion-icon name="people-outline"></ion-icon>
+        <p>Tidak ada tenant ditemukan.</p>
+        <ion-button fill="outline" color="primary" (click)="openAdd()">+ Tambah Tenant</ion-button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Skeleton -->
+  <div class="ion-padding" *ngIf="isLoading">
+    <ion-skeleton-text animated style="height:56px;border-radius:8px;margin-bottom:8px;" *ngFor="let i of [1,2,3,4]"></ion-skeleton-text>
+  </div>
+
+  <!-- FAB -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="openAdd()">
+      <ion-icon name="person-add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
+
+<!-- ══ MODAL ADD / EDIT ══ -->
+<ion-modal [isOpen]="showModal" (didDismiss)="closeModal()">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>{{ isEditing ? 'Edit Data Tenant' : 'Tambah Tenant Baru' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()"><ion-icon name="close"></ion-icon></ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-list lines="full">
+
+        <ion-item>
+          <ion-label position="stacked">Nama Lengkap <span class="required">*</span></ion-label>
+          <ion-input [(ngModel)]="form.namaLengkap" placeholder="Nama lengkap tenant" id="input-nama"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Email <span class="required">*</span></ion-label>
+          <ion-input type="email" [(ngModel)]="form.email" placeholder="email@example.com" id="input-email"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">No. Telepon <span class="required">*</span></ion-label>
+          <ion-input type="tel" [(ngModel)]="form.noTelepon" placeholder="08xxxxxxxxxx" id="input-telepon"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">No. KTP</ion-label>
+          <ion-input [(ngModel)]="form.noKtp" placeholder="16 digit nomor KTP" id="input-ktp"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Pekerjaan / Usaha</ion-label>
+          <ion-input [(ngModel)]="form.jenisUsaha" placeholder="Contoh: Mahasiswa, Karyawan" id="input-usaha"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Alamat Domisili</ion-label>
+          <ion-textarea [(ngModel)]="form.alamatDomisili" rows="2" placeholder="Alamat lengkap..." id="input-alamat"></ion-textarea>
+        </ion-item>
+
+      </ion-list>
+
+      <div class="modal-buttons ion-padding-top">
+        <ion-button expand="block" color="primary" (click)="save()" id="btn-save-tenant">
+          <ion-icon slot="start" name="{{ isEditing ? 'save-outline' : 'person-add-outline' }}"></ion-icon>
+          {{ isEditing ? 'Simpan Perubahan' : 'Tambah Tenant' }}
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="medium" (click)="closeModal()">Batal</ion-button>
+      </div>
+    </ion-content>
+</ion-modal>

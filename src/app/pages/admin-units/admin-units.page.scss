@@ -1,23 +1,237 @@
-.dashboard-container { 
-  padding: 20px; 
-  background-color: #ffffff; 
+ion-content.units-content {
+  --background: #f0f4f8;
 }
 
-.card { 
-  background: #ffffff; 
-  border: 1px solid #e0e0e0; /* Border tipis untuk kesan rapi */
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Bayangan halus */
-  padding: 20px; 
-  border-radius: 12px; 
+.stats-grid {
+  padding: 12px 12px 4px;
+  ion-col { padding: 4px; }
 }
 
-.price { 
-  color: #3880ff; /* Warna biru primer agar kontras */
-  font-weight: bold; 
+.mini-stat {
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+  .mini-val { font-size: 1.4em; font-weight: 800; }
+  .mini-lbl { font-size: 0.65em; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; opacity: 0.8; }
+
+  &.total     { background: #e8eaf6; color: #3949ab; }
+  &.available { background: #e8f5e9; color: #2e7d32; }
+  &.occupied  { background: #e3f2fd; color: #1565c0; }
+  &.maint     { background: #fff8e1; color: #f57f17; }
 }
 
-button { 
-  background: #f4f5f8; 
-  color: #000000; 
-  border: 1px solid #ddd;
+.chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 16px;
+  ion-chip { font-size: 0.8em; cursor: pointer; }
+}
+
+.unit-list { padding-bottom: 80px; }
+
+.unit-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  margin-bottom: 12px;
+  overflow: hidden;
+
+  .unit-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 16px 8px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .unit-nomor { font-size: 1.05em; font-weight: 700; color: #1a237e; }
+  .unit-tipe  { font-size: 0.8em; color: #78909c; margin-top: 2px; }
+
+  .unit-details {
+    padding: 10px 16px;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88em;
+    color: #546e7a;
+    margin-bottom: 4px;
+    ion-icon { font-size: 16px; flex-shrink: 0; }
+  }
+
+  .price-row { margin-top: 6px; }
+  .price-val {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #1976d2;
+    small { font-size: 0.7em; font-weight: 400; color: #90a4ae; margin-left: 2px; }
+  }
+
+  .fasilitas-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .fasilitas-chip {
+    --padding-start: 8px;
+    --padding-end: 8px;
+    height: 22px;
+    font-size: 0.72em;
+    margin: 0;
+  }
+
+  .unit-deskripsi {
+    font-size: 0.82em;
+    color: #78909c;
+    margin: 8px 0 0;
+    font-style: italic;
+  }
+
+  .unit-actions {
+    display: flex;
+    gap: 8px;
+    padding: 8px 16px 12px;
+    border-top: 1px solid #f0f0f0;
+    ion-button { flex: 1; }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  ion-icon { font-size: 56px; color: #cfd8dc; }
+  p { color: #90a4ae; margin: 8px 0 16px; }
+}
+
+/* ══ OVERLAY FORM ══ */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+}
+
+.overlay-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 92vh;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.18);
+}
+
+.overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eceff1;
+  background: #3880ff;
+  border-radius: 20px 20px 0 0;
+}
+
+.overlay-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: #fff;
+}
+
+.overlay-close {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #546e7a;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  .req { color: #f44336; margin-left: 2px; }
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.95em;
+  color: #263238;
+  background: #fafafa;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  appearance: auto;
+
+  &:focus {
+    border-color: #3880ff;
+    background: #fff;
+  }
+}
+
+.form-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-bottom: 24px;
+}
+
+.btn-save {
+  background: #3880ff;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  &:active { background: #2d6fe0; }
+}
+
+.btn-cancel {
+  background: transparent;
+  color: #78909c;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.95em;
+  cursor: pointer;
 }

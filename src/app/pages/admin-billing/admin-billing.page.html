@@ -1,8 +1,11 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-buttons slot="start"><ion-menu-button></ion-menu-button></ion-buttons>
-    <ion-title>Manajemen Pembayaran</ion-title>
+    <ion-title>Manajemen Billing</ion-title>
     <ion-buttons slot="end">
+      <ion-button (click)="tambahTagihan()" id="btn-buat-tagihan">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
       <ion-button (click)="loadData()"><ion-icon slot="icon-only" name="refresh-outline"></ion-icon></ion-button>
     </ion-buttons>
   </ion-toolbar>
@@ -174,6 +177,7 @@
       <div class="empty-state" *ngIf="filtered.length === 0">
         <ion-icon name="receipt-outline"></ion-icon>
         <p>Tidak ada tagihan untuk filter ini.</p>
+        <ion-button fill="outline" color="primary" (click)="tambahTagihan()">+ Buat Tagihan Baru</ion-button>
       </div>
 
     </div><!-- /tagihan-list -->
@@ -185,5 +189,12 @@
     <ion-skeleton-text animated style="height:120px;border-radius:16px;margin-bottom:16px;"></ion-skeleton-text>
     <ion-skeleton-text animated style="height:80px;border-radius:12px;margin-bottom:12px;" *ngFor="let i of [1,2,3]"></ion-skeleton-text>
   </div>
+
+  <!-- FAB buat tagihan baru -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="tambahTagihan()" id="fab-buat-tagihan">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 
 </ion-content>

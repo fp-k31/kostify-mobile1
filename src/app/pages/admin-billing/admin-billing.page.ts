@@ -144,6 +144,75 @@ export class AdminBillingPage implements OnInit {
     await al.present();
   }
 
+  /** Admin buat tagihan baru untuk tenant */
+  async tambahTagihan() {
+    const tenantOptions = await new Promise<any[]>(resolve => {
+      this.api.getTenants().subscribe(t => resolve(t));
+    });
+    const unitOptions = await new Promise<any[]>(resolve => {
+      this.api.getUnits().subscribe(u => resolve(u));
+    });
+
+    const al = await this.alert.create({
+      header: 'Buat Tagihan Baru',
+      inputs: [
+        { name: 'namaTenant',    type: 'text',   placeholder: 'Nama tenant', value: tenantOptions[0]?.namaLengkap || '' },
+        { name: 'nomorUnit',     type: 'text',   placeholder: 'Nomor unit (Contoh: Kamar 01)', value: unitOptions[0]?.nomorUnit || '' },
+        { name: 'periodeTagihan',type: 'text',   placeholder: 'Periode (Contoh: Juli 2026)', value: 'Juli 2026' },
+        { name: 'jumlahTagihan', type: 'number', placeholder: 'Nominal tagihan (Rp)', value: '600000' },
+        { name: 'tanggalJatuhTempo', type: 'text', placeholder: 'Jatuh tempo (YYYY-MM-DD)', value: '2026-07-05' },
+      ],
+      buttons: [
+        { text: 'Batal', role: 'cancel' },
+        {
+          text: '+ Buat Tagihan', cssClass: 'alert-button-confirm',
+          handler: (d) => {
+            if (!d.namaTenant || !d.nomorUnit || !d.jumlahTagihan) {
+              this.showToast('Semua field wajib diisi!', 'warning');
+              return false;
+            }
+            const tenant = tenantOptions.find(t => t.namaLengkap === d.namaTenant);
+            this.api.addTagihan({
+              idTenant: tenant?.id || 0,
+              namaTenant: d.namaTenant,
+              nomorUnit: d.nomorUnit,
+              periodeTagihan: d.periodeTagihan,
+              jumlahTagihan: Number(d.jumlahTagihan),
+              tanggalJatuhTempo: d.tanggalJatuhTempo,
+              statusPembayaran: 'unpaid',
+            }).subscribe(() => {
+              this.showToast('✅ Tagihan baru berhasil dibuat', 'success');
+              this.loadData();
+            });
+            return true;
+          }
+        }
+      ]
+    });
+    await al.present();
+  }
+
+  /** Admin hapus tagihan */
+  async hapusTagihan(t: Tagihan) {
+    const al = await this.alert.create({
+      header: 'Hapus Tagihan',
+      message: `Hapus tagihan <strong>${t.namaTenant}</strong> periode <strong>${t.periodeTagihan}</strong>?`,
+      buttons: [
+        { text: 'Batal', role: 'cancel' },
+        {
+          text: 'Hapus', cssClass: 'alert-button-danger',
+          handler: () => {
+            this.api.deleteTagihan(t.id).subscribe(() => {
+              this.showToast('Tagihan dihapus', 'danger');
+              this.loadData();
+            });
+          }
+        }
+      ]
+    });
+    await al.present();
+  }
+
   copyNorek() {
     navigator.clipboard.writeText(this.bankInfo?.nomorRekening || '');
     this.showToast('Nomor rekening disalin!', 'medium');

@@ -3,7 +3,10 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title>Dashboard Utama</ion-title>
+    <ion-title>
+      <div class="header-title">Dashboard Utama</div>
+      <div class="header-subtitle">DWELLFLOW — Property Management System</div>
+    </ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="loadData()">
         <ion-icon slot="icon-only" name="refresh"></ion-icon>
@@ -98,6 +101,54 @@
         </ion-col>
       </ion-row>
     </ion-grid>
+
+    <!-- ── PINTASAN PENGELOLAAN KOST ── -->
+    <div class="quick-actions-section">
+      <div class="section-title">Pintasan Cepat Pemilik Kost</div>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="12" size-md="4">
+            <ion-card class="action-card cursor-pointer" (click)="goToUnits('add')">
+              <ion-card-content>
+                <div class="action-icon-wrapper success-bg">
+                  <ion-icon name="add-circle" color="success"></ion-icon>
+                </div>
+                <div class="action-info">
+                  <div class="action-title">Tambah Kamar Baru</div>
+                  <div class="action-desc">Mendaftarkan unit kamar kost baru ke dalam sistem.</div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-card class="action-card cursor-pointer" (click)="goToUnits()">
+              <ion-card-content>
+                <div class="action-icon-wrapper primary-bg">
+                  <ion-icon name="create" color="primary"></ion-icon>
+                </div>
+                <div class="action-info">
+                  <div class="action-title">Ubah Harga & Fasilitas</div>
+                  <div class="action-desc">Sesuaikan tarif bulanan dan fasilitas kamar kost.</div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="12" size-md="4">
+            <ion-card class="action-card cursor-pointer" (click)="goToPage('/admin/billing')">
+              <ion-card-content>
+                <div class="action-icon-wrapper warning-bg">
+                  <ion-icon name="receipt" color="warning"></ion-icon>
+                </div>
+                <div class="action-info">
+                  <div class="action-title">Kelola Tagihan Sewa</div>
+                  <div class="action-desc">Terbitkan tagihan bulanan atau periksa konfirmasi bayar.</div>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
 
     <!-- ── CHART ── -->
     <ion-card>

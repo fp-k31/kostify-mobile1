@@ -3,16 +3,20 @@ import { AppComponent } from './app/app.component';
 import { provideRouter, Routes } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular/standalone';
 
-// 1. Definisikan rute pemetaan URL ke komponen halaman kamu
+// Rute lengkap DWELLFLOW Admin Dashboard
 const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'admin/dashboard',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: 'admin/dashboard', pathMatch: 'full' },
   {
     path: 'admin/dashboard',
     loadComponent: () => import('./app/pages/admin-dashboard/admin-dashboard.page').then(m => m.AdminDashboardPage)
+  },
+  {
+    path: 'admin/units',
+    loadComponent: () => import('./app/pages/admin-units/admin-units.page').then(m => m.AdminUnitsPage)
+  },
+  {
+    path: 'admin/tenants',
+    loadComponent: () => import('./app/pages/admin-tenants/admin-tenants.page').then(m => m.AdminTenantsPage)
   },
   {
     path: 'admin/bookings',
@@ -25,13 +29,15 @@ const routes: Routes = [
   {
     path: 'admin/complaints',
     loadComponent: () => import('./app/pages/admin-complaints/admin-complaints.page').then(m => m.AdminComplaintsPage)
-  }
+  },
+  // Wildcard: redirect semua rute tidak dikenal ke dashboard
+  { path: '**', redirectTo: 'admin/dashboard' }
 ];
 
-// 2. Bootstrap aplikasi dengan memasukkan routing yang sudah kita buat
+// Bootstrap aplikasi standalone
 bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes), // 👈 Kita masukkan array routes ke sini
+    provideRouter(routes),
     provideIonicAngular(),
   ],
 }).catch((err) => console.error(err));

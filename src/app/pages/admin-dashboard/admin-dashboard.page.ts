@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 import { DashboardStats, RecentActivity } from '../../models/dwellflow.models';
 import { Chart, registerables } from 'chart.js';
+import { Router } from '@angular/router';
 
 Chart.register(...registerables);
 
@@ -23,7 +24,22 @@ export class AdminDashboardPage implements OnInit, AfterViewInit {
   isLoading = true;
   chart: any;
 
-  constructor(private api: ApiService) {}
+  constructor(
+    private api: ApiService,
+    private router: Router
+  ) {}
+
+  goToUnits(action?: string) {
+    if (action) {
+      this.router.navigate(['/admin/units'], { queryParams: { action } });
+    } else {
+      this.router.navigate(['/admin/units']);
+    }
+  }
+
+  goToPage(path: string) {
+    this.router.navigate([path]);
+  }
 
   ngOnInit() {
     this.loadData();

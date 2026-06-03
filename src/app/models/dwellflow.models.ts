@@ -65,21 +65,20 @@ export interface RingkasanKeuangan {
   jumlahTransaksiBulanIni: number;
 }
 
-// ============================================================
-// 3. DATA BOOKING RUKO — Ketersediaan & Penyewa
+// 3. DATA BOOKING KAMAR KOST — Ketersediaan & Penyewa
 // ============================================================
 export type StatusUnit = 'available' | 'occupied' | 'maintenance' | 'reserved';
 export type StatusBooking = 'pending' | 'approved' | 'rejected' | 'active' | 'completed' | 'cancelled';
 
 export interface Unit {
   id: number;
-  nomorUnit: string;               // Contoh: "Ruko A-01"
-  tipeUnit: string;                // Contoh: "Ruko Dua Lantai"
+  nomorUnit: string;               // Contoh: "Kamar 01"
+  tipeUnit: string;                // Contoh: "Kamar Kost"
   luasM2: number;                  // Luas dalam meter persegi
   hargaSewa: number;               // Harga per bulan (Rp)
   statusUnit: StatusUnit;
   lantai: number;
-  fasilitas: string[];             // ["AC", "Listrik 2200W", "Air PDAM"]
+  fasilitas: string[];             // ["AC", "WiFi", "Kamar Mandi Dalam"]
   fotoUrl?: string;
   deskripsi?: string;
 }
@@ -91,7 +90,7 @@ export interface Tenant {
   noTelepon: string;
   noKtp: string;
   alamatDomisili: string;
-  jenisUsaha?: string;             // Usaha tenant jika ruko komersial
+  jenisUsaha?: string;             // Pekerjaan/Usaha tenant
   tanggalDaftar: string;           // ISO Date
 }
 

@@ -4,7 +4,7 @@
 
       <ion-header>
         <ion-toolbar color="primary">
-          <ion-title>DWELLFLOW</ion-title>
+          <ion-title class="menu-brand-title">DWELLFLOW</ion-title>
         </ion-toolbar>
       </ion-header>
 
@@ -18,6 +18,8 @@
 
         <div class="menu-divider"></div>
 
+        <p class="menu-section-label">MENU UTAMA</p>
+
         <ion-list>
           <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages">
             <ion-item [routerLink]="p.url" routerLinkActive="selected" lines="none" detail="false">
@@ -26,6 +28,12 @@
             </ion-item>
           </ion-menu-toggle>
         </ion-list>
+
+        <div class="menu-divider" style="margin-top: auto;"></div>
+        <div class="menu-footer">
+          <small>DWELLFLOW v2.0 &bull; Final Project</small><br>
+          <small>Sistem Manajemen Properti Terintegrasi</small>
+        </div>
       </ion-content>
 
     </ion-menu>

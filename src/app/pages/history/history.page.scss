@@ -1,0 +1,15 @@
+.history-shell { padding-bottom: 104px; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat-card, .history-card { background: #fff; border: 1px solid var(--kostify-line); border-radius: 24px; padding: 15px; box-shadow: var(--kostify-shadow); }
+.stat-card { position: relative; overflow: hidden; min-height: 112px; }
+.stat-card img { position: absolute; right: 10px; bottom: 8px; width: 58px; height: 58px; opacity: .92; }
+.stat-card span { display:block; color:#6b7f7c; font-size:12px; font-weight:850; }
+.stat-card strong { display:block; margin-top:6px; color:var(--kostify-text); font-size:26px; font-weight:950; }
+.timeline { display: grid; gap: 14px; }
+.timeline-item { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; }
+.dot { width: 13px; height: 13px; border-radius: 50%; background: #0f9f8f; margin-top: 20px; box-shadow: 0 0 0 6px rgba(15,159,143,.13); }
+.history-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.history-top h3 { margin: 0; color: var(--kostify-text); font-size: 16px; font-weight: 950; text-transform: capitalize; }
+.history-top span { color: var(--kostify-primary); font-size: 11px; font-weight: 900; white-space: nowrap; }
+.history-card p { margin: 8px 0 0; color: var(--kostify-muted); font-size: 13px; line-height: 1.5; font-weight: 680; }
+.empty-illustration { display: block; width: 84px; height: 84px; margin: 0 auto 10px; }

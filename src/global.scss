@@ -1,14 +1,111 @@
-/* Gaya Card Elegan */
-.custom-card {
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  margin: 16px;
-  overflow: hidden;
+* { box-sizing: border-box; }
+html, body, ion-app, ion-content { width: 100%; max-width: 100%; overflow-x: hidden; }
+body { background: #f4fbf9; }
+ion-content { --background: #f4fbf9; }
+ion-content::part(scroll) { overflow-x: hidden; }
+ion-button { text-transform: none; letter-spacing: -0.01em; font-weight: 800; }
+ion-item { --inner-border-width: 0; --highlight-height: 0; }
+ion-alert .alert-wrapper { border-radius: 22px !important; }
+
+:root {
+  --kostify-bg: #f4fbf9;
+  --kostify-card: #ffffff;
+  --kostify-line: #d7ebe8;
+  --kostify-text: #103a3a;
+  --kostify-muted: #6b7f7c;
+  --kostify-soft: #e8f7f4;
+  --kostify-deep: #064e4b;
+  --kostify-primary: #0f9f8f;
+  --kostify-primary-soft: #dff7f2;
+  --kostify-info: #0f766e;
+  --kostify-danger: #d96060;
+  --kostify-success: #2e7d54;
+  --kostify-shadow: 0 16px 36px rgba(6, 78, 75, 0.08);
 }
 
-/* Gradient Header */
-.header-gradient {
-  --background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  --color: #ffffff;
+.page-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 18px 16px 104px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(15, 159, 143, .07), transparent 28%),
+    var(--kostify-bg);
 }
+
+.section-title {
+  margin: 22px 0 12px;
+  color: var(--kostify-text);
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.empty-card {
+  border: 1.5px dashed var(--kostify-line);
+  border-radius: 26px;
+  padding: 28px 18px;
+  text-align: center;
+  color: #6b7f7c;
+  background: rgba(255, 255, 255, .76);
+  font-weight: 750;
+  line-height: 1.55;
+}
+
+.empty-card ion-icon,
+.empty-icon {
+  display: block;
+  margin: 0 auto 12px;
+  font-size: 46px;
+  color: #aac4c0;
+}
+
+.empty-card button,
+.soft-button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 18px;
+  padding: 12px 18px;
+  color: #fff;
+  background: var(--kostify-primary);
+  font-weight: 900;
+}
+
+.kf-card {
+  background: var(--kostify-card);
+  border: 1px solid rgba(215, 235, 232, .9);
+  border-radius: 26px;
+  box-shadow: var(--kostify-shadow);
+}
+
+.kf-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  background: var(--kostify-soft);
+  color: var(--kostify-muted);
+  white-space: nowrap;
+}
+
+.kf-chip.active,
+.kf-chip.available,
+.kf-chip.paid,
+.kf-chip.success { background: #e6f3eb; color: var(--kostify-success); }
+.kf-chip.pending,
+.kf-chip.checking { background: #e6f7f4; color: #0f766e; }
+.kf-chip.failed,
+.kf-chip.danger { background: #fde9e9; color: #bf4343; }
+.kf-chip.unpaid { background: var(--kostify-primary-soft); color: var(--kostify-primary); }
+
+ion-toast { --border-radius: 18px; --box-shadow: 0 14px 32px rgba(6, 78, 75, .16); }
+
+.empty-card img.empty-illustration { display:block; width:76px; height:76px; margin:0 auto 10px; }
+
+.field-label{display:block;margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--kostify-text,#073b3a)}
+.iconless{display:inline-grid;place-items:center}

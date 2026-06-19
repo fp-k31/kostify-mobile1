@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kostify</string>
+    <string name="title_activity_main">Kostify</string>
+    <string name="package_name">com.kel31ubp.kostify</string>
+    <string name="custom_url_scheme">com.kel31ubp.kostify</string>
+</resources>

@@ -1,0 +1,117 @@
+<ion-content [fullscreen]="true">
+  <div class="page-shell support-shell">
+    <app-page-header title="Bantuan Kos" [avatarText]="avatarText"></app-page-header>
+
+    <div class="mode-card">
+      <button type="button" [class.active]="mode === 'complaint'" (click)="setMode('complaint')">
+        <img src="assets/illustrations/complaint.svg" alt="">
+        <span>Komplain</span>
+      </button>
+      <button type="button" [class.active]="mode === 'maintenance'" (click)="setMode('maintenance')">
+        <img src="assets/illustrations/maintenance.svg" alt="">
+        <span>Perbaikan</span>
+      </button>
+    </div>
+
+    <div class="form-card">
+      <div class="form-head">
+        <h3>{{ mode === 'complaint' ? 'Kirim Komplain' : 'Request Perbaikan' }}</h3>
+        <span>{{ mode === 'complaint' ? 'Laporan penghuni' : 'Kerusakan kamar' }}</span>
+      </div>
+
+      <ion-item lines="none">
+        <label class="field-label">Kamar</label>
+        <ion-select [(ngModel)]="form.unit_id" interface="popover" placeholder="Pilih kamar">
+          <ion-select-option *ngFor="let unit of units" [value]="unit.id">
+            {{ unit.property?.name }} - {{ unit.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none">
+        <label class="field-label">Judul</label>
+        <ion-input [(ngModel)]="form.title" [placeholder]="mode === 'complaint' ? 'Contoh: Area kos kurang bersih' : 'Contoh: Lampu kamar mati'"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <label class="field-label">Deskripsi</label>
+        <ion-textarea [(ngModel)]="form.description" rows="4" placeholder="Tulis kendala secara singkat dan jelas"></ion-textarea>
+      </ion-item>
+
+      <div class="select-grid">
+        <ion-item lines="none">
+          <label class="field-label">Kategori</label>
+          <ion-select [(ngModel)]="form.category" interface="popover">
+            <ng-container *ngIf="mode === 'complaint'">
+              <ion-select-option value="fasilitas">Fasilitas</ion-select-option>
+              <ion-select-option value="keamanan">Keamanan</ion-select-option>
+              <ion-select-option value="kebersihan">Kebersihan</ion-select-option>
+              <ion-select-option value="tetangga">Tetangga</ion-select-option>
+              <ion-select-option value="lainnya">Lainnya</ion-select-option>
+            </ng-container>
+            <ng-container *ngIf="mode === 'maintenance'">
+              <ion-select-option value="electrical">Listrik</ion-select-option>
+              <ion-select-option value="plumbing">Air / Pipa</ion-select-option>
+              <ion-select-option value="furniture">Fasilitas Kamar</ion-select-option>
+              <ion-select-option value="structural">Bangunan</ion-select-option>
+              <ion-select-option value="lainnya">Lainnya</ion-select-option>
+            </ng-container>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none">
+          <label class="field-label">Prioritas</label>
+          <ion-select [(ngModel)]="form.priority" interface="popover">
+            <ion-select-option value="low">Rendah</ion-select-option>
+            <ion-select-option value="medium">Sedang</ion-select-option>
+            <ion-select-option value="high">Tinggi</ion-select-option>
+            <ion-select-option value="urgent">Darurat</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <label class="file-box">
+        <input type="file" accept="image/*" (change)="onFileSelected($event)">
+        <img src="assets/illustrations/image.svg" alt="">
+        <b>{{ selectedFile?.name || 'Pilih foto bukti' }}</b>
+        <span>{{ mode === 'maintenance' ? 'Foto kerusakan wajib diunggah.' : 'Opsional, jika ada foto pendukung.' }}</span>
+      </label>
+
+      <div class="empty-card compact" *ngIf="units.length === 0">
+        Komplain dan perbaikan dapat dibuat setelah booking kamar disetujui admin.
+      </div>
+
+      <ion-button expand="block" class="submit-btn" (click)="submit()" [disabled]="units.length === 0">
+        {{ mode === 'complaint' ? 'Kirim Komplain' : 'Kirim Request' }}
+      </ion-button>
+    </div>
+
+    <div class="section-row">
+      <h3>Status Request</h3>
+      <span>{{ activeList.length }}</span>
+    </div>
+
+    <div class="empty-card" *ngIf="activeList.length === 0">
+      Belum ada request.
+    </div>
+
+    <div class="ticket-card" *ngFor="let item of activeList">
+      <div class="ticket-top">
+        <div>
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.unit?.property?.name || 'Kos' }} · {{ item.unit?.name || 'Kamar' }}</p>
+        </div>
+        <span [ngClass]="statusClass(item.status)">{{ statusLabel(item.status) }}</span>
+      </div>
+
+      <p class="desc">{{ item.description }}</p>
+
+      <div class="ticket-meta">
+        <small>{{ categoryLabel(item.category) }}</small>
+        <small>{{ priorityLabel(item.priority) }}</small>
+      </div>
+
+      <button *ngIf="item.photo" type="button" class="proof-link" (click)="openPhoto(item)">Lihat foto bukti</button>
+    </div>
+  </div>
+</ion-content>

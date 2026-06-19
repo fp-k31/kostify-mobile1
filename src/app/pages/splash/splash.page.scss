@@ -1,0 +1,12 @@
+.splash-bg { --background: #f4fbf9; }
+.splash-wrap {
+  min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 28px; color: var(--kostify-text);
+  background: radial-gradient(circle at 15% 10%, rgba(15, 159, 143, .12), transparent 34%), #f4fbf9;
+}
+.splash-logo { width: 132px; height: 132px; border-radius: 36px; object-fit: contain; box-shadow: 0 26px 70px rgba(6, 78, 75, .16); }
+h1 { margin: 22px 0 4px; color: var(--kostify-text); font-size: 42px; font-weight: 950; letter-spacing: -.06em; }
+p { margin: 0; color: var(--kostify-muted); font-weight: 750; }
+.loader { width: 168px; height: 8px; border-radius: 999px; overflow: hidden; background: #d7ebe8; margin-top: 34px; }
+.loader span { display: block; height: 100%; width: 44%; border-radius: 999px; background: var(--kostify-primary); animation: load 1.2s ease-in-out infinite; }
+@keyframes load { 0% { transform: translateX(-100%);} 100% { transform: translateX(260%);} }

@@ -1,0 +1,33 @@
+<ion-content class="page-bg">
+<div class="rk-page">
+    <div class="rk-hero branded-hero">
+      <img src="assets/images/icon-foreground.png" alt="Kostify" class="rk-hero-logo">
+      <div>
+        <h1 class="rk-title">Perbaikan</h1>      </div>
+    </div>
+
+    <ion-button expand="block" class="rk-btn" style="margin-top:12px" (click)="showForm=!showForm">
+      {{ showForm ? 'Tutup Form' : 'Request Perbaikan' }}
+    </ion-button>
+
+    <div class="rk-card form-card" style="margin-top:12px" *ngIf="showForm">
+      <ion-item lines="none"><label class="field-label">Pilih Kamar</label><ion-select [(ngModel)]="form.unit_id"><ion-select-option *ngFor="let u of units" [value]="u.id">{{ u.property?.name }} - {{ u.name }}</ion-select-option></ion-select></ion-item>
+      <ion-item lines="none"><label class="field-label">Judul Kerusakan</label><ion-input [(ngModel)]="form.title" placeholder="Contoh: Lampu depan mati"></ion-input></ion-item>
+      <ion-item lines="none"><label class="field-label">Kategori</label><ion-select [(ngModel)]="form.category"><ion-select-option value="electrical">Listrik</ion-select-option><ion-select-option value="plumbing">Air / Pipa</ion-select-option><ion-select-option value="structural">Bangunan</ion-select-option><ion-select-option value="furniture">Fasilitas</ion-select-option><ion-select-option value="lainnya">Lainnya</ion-select-option></ion-select></ion-item>
+      <ion-item lines="none"><label class="field-label">Prioritas</label><ion-select [(ngModel)]="form.priority"><ion-select-option value="low">Rendah</ion-select-option><ion-select-option value="medium">Sedang</ion-select-option><ion-select-option value="high">Tinggi</ion-select-option><ion-select-option value="urgent">Darurat</ion-select-option></ion-select></ion-item>
+      <ion-item lines="none"><label class="field-label">Deskripsi</label><ion-textarea rows="3" [(ngModel)]="form.description" placeholder="Deskripsi masalah"></ion-textarea></ion-item>
+      <div class="file-box"><label>Foto Bukti</label><input type="file" accept="image/*" (change)="onFileSelected($event)"><small>{{ selectedFile?.name || 'Wajib unggah 1 foto, maksimal 2MB' }}</small></div>
+      <div class="empty" *ngIf="units.length===0">Kamu belum memiliki kamar yang disetujui Admin Kos.</div><ion-button expand="block" class="rk-btn" (click)="submit()" [disabled]="units.length===0">Kirim Request</ion-button>
+    </div>
+
+    <div class="rk-list compact-scroll" style="margin-top:12px;max-height:54vh">
+      <div class="rk-card" *ngFor="let m of maintenances">
+        <div class="rk-row"><div><b>{{ m.title }}</b><p class="rk-sub" style="color:#64748b">{{ m.unit?.name }}</p></div><span class="rk-badge" [ngClass]="cls(m.status)">{{ statusLabel(m.status) }}</span></div>
+        <p style="color:#475569" class="line-clamp">{{ m.description }}</p>
+        <p *ngIf="m.scheduled_date" class="rk-badge info">Jadwal {{ m.scheduled_date | date:'dd MMM y' }}</p>
+        <p class="rk-sub">Biaya ditanggung: {{ payerLabel(m.cost_payer) }}</p>
+      </div>
+      <div class="empty" *ngIf="maintenances.length===0">Belum ada perbaikan.</div>
+    </div>
+  </div>
+</ion-content>

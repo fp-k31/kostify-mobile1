@@ -1,0 +1,105 @@
+<ion-content [fullscreen]="true">
+  <div class="page-shell">
+    <app-page-header
+      title="Tagihan Saya"
+      [avatarText]="avatarText">
+    </app-page-header>
+
+    <div class="summary-grid">
+      <div class="summary-card"><span>Tagihan Aktif</span><strong>{{ unpaidBillings.length }}</strong></div>
+      <div class="summary-card"><span>Total Belum Dibayar</span><strong>{{ formatRupiah(unpaidTotal) }}</strong></div>
+    </div>
+
+    <div class="bank-card" *ngIf="bankInfo">
+      <div class="bank-top">
+        <div>
+          <span>Rekening Pembayaran</span>
+          <h3>{{ bankInfo.bank_name }}</h3>
+        </div>
+
+      </div>
+      <div class="account-number">{{ bankInfo.account_number }}</div>
+      <p>Atas nama: <b>{{ bankInfo.account_name }}</b></p>
+      <small>{{ bankInfo.notes }}</small>
+    </div>
+
+    <div class="empty-card" *ngIf="billings.length === 0">Belum ada tagihan.</div>
+
+    <div class="billing-card" *ngFor="let item of billings">
+      <div class="billing-top">
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.invoice_number || 'Invoice' }}</p>
+        </div>
+        <span class="status-chip" [ngClass]="statusClass(item)">{{ statusLabel(item) }}</span>
+      </div>
+
+      <div class="amount">{{ formatRupiah(item.total_amount || item.amount) }}</div>
+      <p class="period">Jatuh tempo: {{ item.due_date | date:'dd MMM yyyy' }}</p>
+
+      <div class="payment-note" *ngIf="latestPayment(item)?.status === 'pending'">
+
+        <span>Bukti pembayaran sudah dikirim dan sedang dicek admin.</span>
+      </div>
+
+      <div class="payment-note failed" *ngIf="latestPayment(item)?.status === 'failed'">
+
+        <span>Bukti pembayaran ditolak. Silakan upload ulang bukti yang benar.</span>
+      </div>
+
+      <div class="proof-preview" *ngIf="latestPayment(item)?.proof_image || latestPayment(item)?.proof_url">
+        <button type="button" (click)="openPaymentProof(item)">Lihat bukti pembayaran yang dikirim</button>
+      </div>
+
+      <div class="pay-actions" *ngIf="canUploadProof(item)">
+        <ion-button expand="block" color="success" (click)="openPaymentForm(item)">
+          {{ openedPaymentId === item.id ? 'Tutup Form Pembayaran' : 'Upload Bukti Pembayaran' }}
+        </ion-button>
+      </div>
+
+      <div class="manual-form" *ngIf="openedPaymentId === item.id">
+        <div class="form-info">
+          <b>Transfer ke:</b>
+          <span>{{ bankInfo?.bank_name }} - {{ bankInfo?.account_number }}</span>
+          <span>a.n. {{ bankInfo?.account_name }}</span>
+        </div>
+
+        <ion-item lines="none">
+          <label class="field-label">Nama Pengirim</label>
+          <ion-input [(ngModel)]="paymentForm.sender_name" placeholder="Contoh: Andi Pratama"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <label class="field-label">Bank Pengirim</label>
+          <ion-input [(ngModel)]="paymentForm.sender_bank" placeholder="Contoh: BCA / BRI / DANA"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <label class="field-label">Tanggal Transfer</label>
+          <ion-input type="date" [(ngModel)]="paymentForm.transfer_date"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <label class="field-label">Nominal Transfer</label>
+          <ion-input type="number" [(ngModel)]="paymentForm.amount"></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <label class="field-label">Catatan</label>
+          <ion-textarea [(ngModel)]="paymentForm.notes" placeholder="Opsional, misal jam transfer atau keterangan tambahan"></ion-textarea>
+        </ion-item>
+
+        <label class="upload-box">
+          <input type="file" accept="image/*,.pdf" (change)="onFileSelected($event)">
+
+          <span>{{ selectedProofFile?.name || 'Pilih bukti pembayaran' }}</span>
+          <small>Format JPG, PNG, WEBP, atau PDF. Maksimal 5 MB.</small>
+        </label>
+
+        <ion-button expand="block" color="success" (click)="submitManualPayment(item)">
+          Kirim Bukti Pembayaran
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

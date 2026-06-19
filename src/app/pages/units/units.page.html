@@ -1,0 +1,79 @@
+<ion-content [fullscreen]="true">
+  <div class="page-shell">
+    <app-page-header title="Kamar Tersedia" [avatarText]="avatarText"></app-page-header>
+
+    <div class="search-card">
+      <ion-searchbar [(ngModel)]="search" (ionChange)="onSearch()" debounce="450" placeholder="Cari kos, lokasi, atau kamar"></ion-searchbar>
+      <div class="filter-row">
+        <button [class.active]="genderFilter === 'all'" (click)="chooseGender('all')">Semua</button>
+        <button [class.active]="genderFilter === 'putra'" (click)="chooseGender('putra')">Putra</button>
+        <button [class.active]="genderFilter === 'putri'" (click)="chooseGender('putri')">Putri</button>
+        <button [class.active]="genderFilter === 'campuran'" (click)="chooseGender('campuran')">Campuran</button>
+      </div>
+    </div>
+
+    <h3 class="section-title">Daftar Kos</h3>
+    <div class="empty-card warning" *ngIf="apiError">{{ apiError }}<button type="button" (click)="resetFilters()">Muat Ulang</button></div>
+
+    <div class="property-scroll" *ngIf="properties.length">
+      <button type="button" class="property-card all" [class.active]="selectedPropertyId === 'all'" (click)="selectProperty(null)">
+        <strong>Semua Kos</strong><span>Lihat semua kamar</span>
+      </button>
+      <button type="button" class="property-card" *ngFor="let property of properties" [class.active]="selectedPropertyId === property.id" (click)="selectProperty(property)">
+        <strong>{{ property.name }}</strong>
+        <span>{{ genderLabel(property.gender_type) }} • {{ property.available_units_count || 0 }} tersedia</span>
+      </button>
+    </div>
+
+    <div class="filter-row status-row">
+      <button [class.active]="statusFilter === 'all'" (click)="chooseStatus('all')">Semua</button>
+      <button [class.active]="statusFilter === 'available'" (click)="chooseStatus('available')">Tersedia</button>
+      <button [class.active]="statusFilter === 'booked'" (click)="chooseStatus('booked')">Dibooking</button>
+      <button [class.active]="statusFilter === 'occupied'" (click)="chooseStatus('occupied')">Terisi</button>
+    </div>
+
+    <div class="empty-card" *ngIf="loadingData"><img class="empty-illustration" src="assets/illustrations/room.svg" alt="">Memuat data kamar...</div>
+    <div class="empty-card" *ngIf="!loadingData && filteredUnits.length === 0"><img class="empty-illustration" src="assets/illustrations/empty.svg" alt="">Tidak ada kamar yang ditemukan.<button type="button" (click)="resetFilters()">Tampilkan Semua</button></div>
+
+    <div class="unit-card" *ngFor="let unit of filteredUnits">
+      <div class="unit-top">
+        <div class="unit-main-info">
+          <div class="unit-visual"><img src="assets/illustrations/room.svg" alt="Kamar"></div>
+          <div>
+            <p class="property-name">{{ unit.property?.name || 'Kos' }} • {{ genderLabel(unit.property?.gender_type) }}</p>
+            <h3>{{ unit.name }}</h3>
+            <p>{{ unit.address || unit.property?.address || 'Lokasi belum diisi' }}</p>
+          </div>
+        </div>
+        <span class="status-chip" [class.available]="displayStatus(unit) === 'available'" [class.booked]="displayStatus(unit) === 'booked'">{{ statusLabel(unit) }}</span>
+      </div>
+
+      <div class="unit-spec">
+        <span>{{ unit.area || 0 }} m²</span><span>Lantai {{ unit.floor || 1 }}</span><span>{{ unit.capacity || 1 }} orang</span>
+      </div>
+
+      <p class="block-reason" *ngIf="unit.block_reason">{{ unit.block_reason }}</p>
+
+      <div class="facilities" *ngIf="unit.facilities?.length"><span *ngFor="let item of unit.facilities.slice(0, 4)">{{ item }}</span></div>
+
+      <div class="unit-bottom">
+        <strong>{{ formatRupiah(unit.price) }}<small>/{{ unit.price_period || 'bulan' }}</small></strong>
+        <button type="button" [disabled]="!unit.can_book" (click)="openBooking(unit)">Pesan Sekarang</button>
+      </div>
+    </div>
+
+    <div class="booking-panel" *ngIf="selectedUnit">
+      <div class="booking-box">
+        <button type="button" class="close-btn" (click)="closeBooking()"></button>
+        <h2>Ajukan Booking</h2>
+        <p>{{ selectedUnit.property?.name }} • {{ selectedUnit.name }}</p>
+
+        <ion-item lines="none"><label class="field-label">Tanggal Masuk</label><ion-input type="date" [(ngModel)]="startDate"></ion-input></ion-item>
+        <ion-item lines="none"><label class="field-label">Tanggal Selesai</label><ion-input type="date" [(ngModel)]="endDate"></ion-input></ion-item>
+        <ion-item lines="none"><label class="field-label">Catatan untuk admin</label><ion-textarea [(ngModel)]="notes" placeholder="Opsional"></ion-textarea></ion-item>
+
+        <ion-button expand="block" (click)="submitBooking()">Kirim Booking</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

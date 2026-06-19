@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true">
+  <div class="page-shell history-shell">
+    <app-page-header
+      title="Notifikasi & Histori"
+      [avatarText]="avatarText">
+    </app-page-header>
+
+    <div class="stats-grid">
+      <div class="stat-card"><img src="assets/illustrations/notification.svg" alt=""><span>Total</span><strong>{{ total }}</strong></div>
+      <div class="stat-card"><img src="assets/illustrations/room.svg" alt=""><span>Booking</span><strong>{{ bookingTotal }}</strong></div>
+      <div class="stat-card"><img src="assets/illustrations/billing.svg" alt=""><span>Pembayaran</span><strong>{{ paymentTotal }}</strong></div>
+      <div class="stat-card"><img src="assets/illustrations/complaint.svg" alt=""><span>Support</span><strong>{{ supportTotal }}</strong></div>
+    </div>
+
+    <div class="empty-card" *ngIf="histories.length === 0">
+      <img class="empty-illustration" src="assets/illustrations/empty.svg" alt="">
+      Belum ada notifikasi atau histori.
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item" *ngFor="let item of histories">
+        <div class="dot"></div>
+        <div class="history-card">
+          <div class="history-top">
+            <h3>{{ item.module || 'Aktivitas' }}</h3>
+            <span>{{ item.created_at | date:'dd MMM yyyy' }}</span>
+          </div>
+          <p>{{ item.description || item.action }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

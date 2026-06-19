@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true" class="auth-bg">
+  <div class="auth-wrap">
+    <div class="brand-panel">
+      <div class="brand-logo"><img src="assets/images/icon-only.png" alt="Kostify" /></div>
+      <div>
+        <span class="brand-badge">Kostify Mobile</span>
+        <h1>{{ mode === 'login' ? 'Masuk Akun' : mode === 'register' ? 'Daftar Penghuni' : 'Lupa Kata Sandi' }}</h1>
+      </div>
+    </div>
+
+    <div class="login-card">
+      <button *ngIf="mode !== 'login'" type="button" class="plain-back" (click)="setMode('login')">
+        
+        Kembali ke Login
+      </button>
+
+      <form *ngIf="mode === 'login'" (ngSubmit)="login()" class="form-stack" autocomplete="off">
+        <label>Email</label>
+        <ion-item lines="none" class="form-item">
+          
+          <ion-input type="email" name="email" [(ngModel)]="email" placeholder="nama@email.com" required></ion-input>
+        </ion-item>
+
+        <label>Kata Sandi</label>
+        <ion-item lines="none" class="form-item">
+          
+          <ion-input [type]="showLoginPassword ? 'text' : 'password'" name="password" [(ngModel)]="password" placeholder="Masukkan kata sandi" required></ion-input>
+        </ion-item>
+
+        <button type="button" class="forgot-link" (click)="setMode('forgot')">Lupa Kata Sandi?</button>
+        <ion-button expand="block" type="submit" class="main-btn">Masuk</ion-button>
+        <p class="switch-text">Belum punya akun? <button type="button" (click)="setMode('register')">Daftar sekarang</button></p>
+      </form>
+
+      <form *ngIf="mode === 'register'" (ngSubmit)="register()" class="form-stack" autocomplete="off">
+        <label>Nama Lengkap</label>
+        <ion-item lines="none" class="form-item"><ion-input name="name" [(ngModel)]="registerForm.name" placeholder="Nama sesuai identitas" required></ion-input></ion-item>
+
+        <label>Email</label>
+        <ion-item lines="none" class="form-item"><ion-input type="email" name="register_email" [(ngModel)]="registerForm.email" placeholder="Email aktif" required></ion-input></ion-item>
+
+        <label>Nomor HP</label>
+        <ion-item lines="none" class="form-item"><ion-input name="phone" [(ngModel)]="registerForm.phone" placeholder="08xxxxxxxxxx"></ion-input></ion-item>
+
+        <label>Kategori Penghuni</label>
+        <ion-item lines="none" class="form-item"><ion-select name="gender" [(ngModel)]="registerForm.gender" interface="popover"><ion-select-option value="putra">Putra</ion-select-option><ion-select-option value="putri">Putri</ion-select-option></ion-select></ion-item>
+
+        <label>Kata Sandi</label>
+        <ion-item lines="none" class="form-item">
+          
+          <ion-input [type]="showRegisterPassword ? 'text' : 'password'" name="register_password" [(ngModel)]="registerForm.password" placeholder="Minimal 6 karakter" required></ion-input>
+        </ion-item>
+
+        <label>Konfirmasi Kata Sandi</label>
+        <ion-item lines="none" class="form-item">
+          
+          <ion-input [type]="showRegisterConfirmPassword ? 'text' : 'password'" name="register_password_confirmation" [(ngModel)]="registerForm.password_confirmation" placeholder="Ulangi kata sandi" required></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" type="submit" class="main-btn">Kirim Pendaftaran</ion-button>
+        <p class="switch-text">Sudah punya akun? <button type="button" (click)="setMode('login')">Masuk</button></p>
+      </form>
+
+      <div *ngIf="mode === 'forgot'" class="form-stack">
+        <form *ngIf="resetStep === 'email'" (ngSubmit)="sendResetCode()" class="form-stack">
+          <label>Email Akun</label>
+          <ion-item lines="none" class="form-item"><ion-input type="email" name="forgot_email" [(ngModel)]="forgotForm.email" placeholder="Email akun" required></ion-input></ion-item>
+          <ion-button expand="block" type="submit" class="main-btn">Kirim Kode Reset</ion-button>
+        </form>
+
+        <form *ngIf="resetStep === 'code'" (ngSubmit)="verifyResetCode()" class="form-stack">
+          <label>Kode Verifikasi</label>
+          <ion-item lines="none" class="form-item"><ion-input name="forgot_code" [(ngModel)]="forgotForm.code" inputmode="numeric" maxlength="6" placeholder="6 digit kode" required></ion-input></ion-item>
+          <ion-button expand="block" type="submit" class="main-btn">Verifikasi Kode</ion-button>
+        </form>
+
+        <form *ngIf="resetStep === 'password'" (ngSubmit)="resetPassword()" class="form-stack">
+          <label>Kata Sandi Baru</label>
+          <ion-item lines="none" class="form-item"><ion-input [type]="showResetPassword ? 'text' : 'password'" name="reset_password" [(ngModel)]="forgotForm.password" required></ion-input></ion-item>
+
+          <label>Konfirmasi Kata Sandi</label>
+          <ion-item lines="none" class="form-item"><ion-input [type]="showResetConfirmPassword ? 'text' : 'password'" name="reset_password_confirmation" [(ngModel)]="forgotForm.password_confirmation" required></ion-input></ion-item>
+          <ion-button expand="block" type="submit" class="main-btn">Simpan Kata Sandi</ion-button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

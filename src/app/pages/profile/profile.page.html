@@ -1,0 +1,45 @@
+<ion-content [fullscreen]="true">
+  <div class="profile-top">
+    <a routerLink="/tabs/home" class="back-link"> Kembali</a>
+    <h1>Profil Saya</h1>
+    <button type="button" (click)="saveProfile()">Simpan</button>
+  </div>
+
+  <div class="page-shell profile-shell">
+    <div class="avatar-large">{{ avatarText }}</div>
+    <h2>{{ user?.name }}</h2>
+    <p>{{ user?.email }}</p>
+
+    <div class="profile-card">
+      <h3>Data Pengguna</h3>
+      <label>Nama Lengkap</label>
+      <ion-item><ion-input [(ngModel)]="profileForm.name"></ion-input></ion-item>
+      <label>Email</label>
+      <ion-item class="readonly"><ion-input [value]="user?.email" readonly></ion-input></ion-item>
+      <small>Email tidak dapat diubah.</small>
+      <label>Nomor HP</label>
+      <ion-item><ion-input [(ngModel)]="profileForm.phone" placeholder="08xxxxxxxxxx"></ion-input></ion-item>
+      <label>Kategori Penghuni</label>
+      <ion-item><ion-select [(ngModel)]="profileForm.gender" interface="popover"><ion-select-option value="putra">Penghuni Putra</ion-select-option><ion-select-option value="putri">Penghuni Putri</ion-select-option></ion-select></ion-item>
+      <label>Alamat</label>
+      <ion-item><ion-textarea [(ngModel)]="profileForm.address" placeholder="Alamat atau catatan domisili"></ion-textarea></ion-item>
+    </div>
+
+    <div class="profile-card">
+      <h3>Ganti Kata Sandi</h3>
+      <label>Kata Sandi Lama</label>
+      <ion-item><ion-input type="password" [(ngModel)]="passwordForm.current_password"></ion-input></ion-item>
+      <label>Kata Sandi Baru</label>
+      <ion-item><ion-input type="password" [(ngModel)]="passwordForm.password"></ion-input></ion-item>
+      <label>Konfirmasi Kata Sandi Baru</label>
+      <ion-item><ion-input type="password" [(ngModel)]="passwordForm.password_confirmation"></ion-input></ion-item>
+      <ion-button expand="block" class="secondary-btn" (click)="changePassword()">Ubah Kata Sandi</ion-button>
+    </div>
+
+
+    <ion-button expand="block" fill="outline" color="danger" class="logout-btn" (click)="logout()">
+      
+      Keluar
+    </ion-button>
+  </div>
+</ion-content>

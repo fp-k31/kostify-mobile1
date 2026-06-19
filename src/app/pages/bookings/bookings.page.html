@@ -1,0 +1,21 @@
+<ion-content [fullscreen]="true">
+<div class="page-shell">
+    <app-page-header title="Pemesanan Saya" [avatarText]="'KF'"></app-page-header>
+
+    <div class="empty-card" *ngIf="!loading && bookings.length === 0">
+      
+      <h2>Belum ada pesanan</h2>
+      <p>Pilih kamar dan tekan tombol “Pesan Sekarang” untuk memulai.</p>
+      <button type="button" routerLink="/tabs/units">Cari Kamar</button>
+    </div>
+
+    <div class="booking-card" *ngFor="let b of bookings">
+      <div class="row">
+        <div><h3>{{ b.unit?.name || 'Kamar' }}</h3><p>{{ b.unit?.property?.name || b.booking_code }}</p></div>
+        <span class="kf-chip" [ngClass]="cls(b.status)">{{ label(b.status) }}</span>
+      </div>
+      <div class="row foot"><span>{{ b.start_date | date:'dd MMM y' }} - {{ b.end_date | date:'dd MMM y' }}</span><strong>{{ rupiah(b.total_price) }}</strong></div>
+      <p *ngIf="b.rejection_reason" class="reject-note">{{ b.rejection_reason }}</p>
+    </div>
+  </div>
+</ion-content>

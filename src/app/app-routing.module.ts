@@ -1,42 +1,20 @@
 import { NgModule } from '@angular/core';
-import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'admin/dashboard', pathMatch: 'full' },
-  {
-    path: 'admin/dashboard',
-    loadComponent: () => import('./pages/admin-dashboard/admin-dashboard.page').then(m => m.AdminDashboardPage)
-  },
-  {
-    path: 'admin/units',
-    loadComponent: () => import('./pages/admin-units/admin-units.page').then(m => m.AdminUnitsPage)
-  },
-  {
-    path: 'admin/tenants',
-    loadComponent: () => import('./pages/admin-tenants/admin-tenants.page').then(m => m.AdminTenantsPage)
-  },
-  {
-    path: 'admin/bookings',
-    loadComponent: () => import('./pages/admin-bookings/admin-bookings.page').then(m => m.AdminBookingsPage)
-  },
-  {
-    path: 'admin/billing',
-    loadComponent: () => import('./pages/admin-billing/admin-billing.page').then(m => m.AdminBillingPage)
-  },
-  {
-    path: 'admin/complaints',
-    loadComponent: () => import('./pages/admin-complaints/admin-complaints.page').then(m => m.AdminComplaintsPage)
-  },
-  {
-    path: 'login',
-    loadComponent: () => import('./login/login.page').then(m => m.LoginPage)
-  },
-  // Wildcard: redirect semua rute tidak dikenal ke dashboard
-  { path: '**', redirectTo: 'admin/dashboard' }
+  { path: '', redirectTo: 'splash', pathMatch: 'full' },
+  { path: 'splash', loadChildren: () => import('./pages/splash/splash.module').then(m => m.SplashPageModule) },
+  { path: 'welcome', loadChildren: () => import('./pages/welcome/welcome.module').then(m => m.WelcomePageModule) },
+  { path: 'privacy-policy', loadChildren: () => import('./pages/privacy-policy/privacy-policy.module').then(m => m.PrivacyPolicyPageModule) },
+  { path: 'onboarding', loadChildren: () => import('./pages/onboarding/onboarding.module').then(m => m.OnboardingPageModule) },
+  { path: 'login', loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule) },
+  { path: 'tabs', canActivate: [authGuard], loadChildren: () => import('./tabs/tabs.module').then(m => m.TabsPageModule) },
+  { path: '**', redirectTo: 'splash' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })],
+  imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
 export class AppRoutingModule {}

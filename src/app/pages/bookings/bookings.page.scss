@@ -1,0 +1,9 @@
+.empty-card h2 { margin: 6px 0; color: var(--kostify-text); font-size: 23px; font-weight: 950; }
+.empty-card p { margin: 0; color: var(--kostify-muted); font-weight: 700; }
+.booking-card { margin-bottom: 12px; padding: 16px; border-radius: 24px; background: var(--kostify-card); border: 1px solid var(--kostify-line); box-shadow: var(--kostify-shadow); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h3 { margin: 0; color: var(--kostify-text); font-size: 18px; font-weight: 950; }
+p { margin: 5px 0 0; color: var(--kostify-muted); font-size: 12px; font-weight: 750; }
+.foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--kostify-line); color: var(--kostify-muted); font-size: 12px; font-weight: 750; }
+.foot strong { color: var(--kostify-primary); font-size: 17px; }
+.reject-note { margin-top: 10px; padding: 10px; border-radius: 14px; background: #fde9e9; color: #bf4343; }

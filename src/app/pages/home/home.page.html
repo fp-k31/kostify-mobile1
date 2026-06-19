@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true">
+<div class="page-shell home-shell">
+    <div class="top-bar">
+      <div class="brand-left">
+        <img src="assets/images/icon-foreground.png" alt="Kostify">
+        <div><strong>Kostify</strong><span>Manajemen Kos</span></div>
+      </div>
+      <div class="home-actions">
+        <a routerLink="/tabs/history" class="notification-avatar" aria-label="Lihat notifikasi dan aktivitas">
+          <img src="assets/illustrations/notification.svg" alt="">
+          <b *ngIf="notificationCount > 0">{{ notificationCount > 99 ? '99+' : notificationCount }}</b>
+        </a>
+        <a routerLink="/tabs/profile" class="profile-avatar">{{ avatarText }}</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div>
+        <p>{{ greeting }}</p>
+        <h1>{{ user?.name || 'Pengguna Kostify' }}</h1>
+        <span>Kelola kebutuhan kos dengan rapi.</span>
+      </div>
+      <img src="assets/illustrations/home.svg" alt="Ilustrasi rumah">
+    </div>
+
+    <div class="notice-card" *ngIf="available() > 0 || activeBillings() > 0">
+      <div class="notice-dot"></div>
+      <div>
+        <strong *ngIf="available() > 0">Tersedia {{ available() }} kamar yang bisa dibooking.</strong>
+        <strong *ngIf="available() === 0 && activeBillings() > 0">Ada {{ activeBillings() }} tagihan yang perlu dicek.</strong>
+        
+      </div>
+    </div>
+
+    <div class="resident-card" *ngIf="activeBillings() === 0 && bookingTotal() === 0">
+      <img src="assets/illustrations/empty.svg" alt="Belum ada kamar">
+      <h2>Kamu belum memiliki kamar aktif</h2>
+      <ion-button routerLink="/tabs/units" class="primary-action">Cari Kamar</ion-button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-available"><span>Kamar Tersedia</span><strong>{{ available() }}</strong></div>
+      <div class="stat-card stat-booking"><span>Booking Saya</span><strong>{{ bookingTotal() }}</strong></div>
+      <div class="stat-card wide stat-billing"><span>Tagihan Belum Dibayar</span><strong>{{ formatRupiah(unpaidTotal()) }}</strong></div>
+    </div>
+
+    <h3 class="section-title">Akses Cepat</h3>
+    <div class="quick-actions">
+      <a routerLink="/tabs/units"><img src="assets/illustrations/room.svg" alt=""><span>Booking Kamar</span></a>
+      <a routerLink="/tabs/billings"><img src="assets/illustrations/billing.svg" alt=""><span>Bayar Tagihan</span></a>
+      <a routerLink="/tabs/complaints"><img src="assets/illustrations/complaint.svg" alt=""><span>Kirim Komplain</span></a>
+      <a routerLink="/tabs/history"><img src="assets/illustrations/history.svg" alt=""><span>Histori</span></a>
+    </div>
+
+    <h3 class="section-title">Aktivitas Terbaru</h3>
+    <div class="empty-card" *ngIf="histories.length === 0">
+      <img class="empty-illustration" src="assets/illustrations/empty.svg" alt="">
+      Belum ada aktivitas terbaru.
+    </div>
+
+    <div class="activity-card" *ngFor="let item of histories.slice(0, 4)">
+      <div class="activity-icon"><img src="assets/illustrations/notification.svg" alt=""></div>
+      <div>
+        <h4>{{ item.description || item.action || 'Aktivitas' }}</h4>
+        <p>{{ item.module || 'Kostify' }}</p>
+      </div>
+      <span>{{ item.created_at | date:'dd MMM' }}</span>
+    </div>
+  </div>
+</ion-content>

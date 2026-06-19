@@ -1,0 +1,20 @@
+<div class="rk-header">
+  <div class="header-left">
+    <div class="brand-mark">
+      <img src="assets/images/icon-foreground.png" alt="Kostify">
+    </div>
+    <div class="header-copy">
+      <h1>{{ title }}</h1>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <a class="notif-button" routerLink="/tabs/history" aria-label="Lihat notifikasi">
+      <img src="assets/illustrations/notification.svg" alt="">
+      <span class="notif-badge" *ngIf="notificationCount > 0">{{ notificationCount > 99 ? '99+' : notificationCount }}</span>
+    </a>
+    <a class="profile-avatar" [routerLink]="profileLink" aria-label="Buka profil pengguna">
+      {{ avatarText }}
+    </a>
+  </div>
+</div>

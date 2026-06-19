@@ -1,0 +1,42 @@
+ion-content { --background: #f4fbf9; }
+.support-shell { padding-bottom: 110px; }
+.mode-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.mode-card button { min-height: 88px; border: 1px solid var(--kostify-line); border-radius: 24px; background: #fff; color: var(--kostify-text); display: grid; place-items: center; gap: 6px; font-weight: 950; box-shadow: var(--kostify-shadow); }
+.mode-card button img { width: 38px; height: 38px; object-fit: contain; opacity: .78; }
+.mode-card button.active { background: linear-gradient(135deg, #064e4b, #0f9f8f); color: #fff; border-color: transparent; }
+.mode-card button.active img { filter: brightness(0) invert(1); opacity: .95; }
+.form-card, .ticket-card, .empty-card { background: #fff; border: 1px solid var(--kostify-line); border-radius: 26px; box-shadow: var(--kostify-shadow); }
+.form-card { padding: 16px; }
+.form-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.form-head h3, .section-row h3 { margin: 0; color: var(--kostify-text); font-size: 18px; font-weight: 950; letter-spacing: -.03em; }
+.form-head span { padding: 7px 10px; border-radius: 999px; background: #e6f7f4; color: var(--kostify-primary); font-size: 11px; font-weight: 900; white-space: nowrap; }
+ion-item { --background: #f8fcfb; --border-radius: 18px; --padding-start: 12px; --inner-padding-end: 12px; margin-bottom: 12px; border: 1px solid #dbecea; border-radius: 18px; }
+.field-label { display: block; width: 100%; margin-bottom: 5px; color: var(--kostify-text); font-size: 12px; font-weight: 950; }
+ion-input, ion-select, ion-textarea { --color: var(--kostify-text); --placeholder-color: #8ca19e; font-weight: 750; }
+.select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.select-grid ion-item { min-width: 0; }
+.file-box { margin: 6px 0 12px; padding: 16px; border: 1.5px dashed #9ccfca; border-radius: 22px; display: grid; place-items: center; gap: 7px; text-align: center; color: #6b7f7c; background: #f4fbf9; }
+.file-box input { display: none; }
+.file-box img { width: 42px; height: 42px; object-fit: contain; opacity: .75; }
+.file-box b { color: var(--kostify-text); font-size: 13px; font-weight: 950; }
+.file-box span { font-size: 12px; font-weight: 750; }
+.empty-card { padding: 16px; color: var(--kostify-muted); font-weight: 800; line-height: 1.45; }
+.empty-card.compact { margin-bottom: 12px; background: #fff8e6; border-color: #f4df9e; color: #8a5a00; }
+.submit-btn { height: 52px; --border-radius: 18px; --background: var(--kostify-primary); --box-shadow: 0 18px 30px rgba(15,159,143,.16); font-weight: 950; }
+.section-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 12px; }
+.section-row span { min-width: 34px; height: 30px; padding: 0 10px; border-radius: 999px; display: grid; place-items: center; background: #e6f7f4; color: var(--kostify-primary); font-weight: 950; }
+.ticket-card { padding: 15px; margin-bottom: 12px; }
+.ticket-top { display: flex; justify-content: space-between; gap: 12px; }
+.ticket-top h4 { margin: 0; color: var(--kostify-text); font-size: 16px; font-weight: 950; }
+.ticket-top p, .desc { color: var(--kostify-muted); font-size: 12px; font-weight: 750; }
+.ticket-top p { margin: 5px 0 0; }
+.desc { margin: 12px 0 0; line-height: 1.5; }
+.ticket-top span { height: fit-content; padding: 7px 10px; border-radius: 999px; font-size: 11px; font-weight: 950; white-space: nowrap; }
+.ticket-top span.waiting { background: #fff7ed; color: #c05621; }
+.ticket-top span.process { background: #e6f7f4; color: #0f766e; }
+.ticket-top span.done { background: #e6f3eb; color: #2e7d54; }
+.ticket-top span.failed { background: #fde9e9; color: #bf4343; }
+.ticket-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ticket-meta small { padding: 7px 10px; border-radius: 999px; background: #f1f7f6; color: #56716d; font-size: 11px; font-weight: 900; }
+.proof-link { margin-top: 12px; border: 0; border-radius: 14px; padding: 10px 12px; background: #ecfdf5; color: var(--kostify-primary); font-size: 12px; font-weight: 950; }
+@media (max-width: 370px) { .select-grid { grid-template-columns: 1fr; } .mode-card button { min-height: 76px; } }

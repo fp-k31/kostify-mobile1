@@ -1,0 +1,28 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom" class="rk-tabbar">
+    <ion-tab-button tab="home" href="/tabs/home" layout="icon-top">
+      <span class="tab-icon-box"><img src="assets/illustrations/home.svg" alt=""></span>
+      <span class="tab-label">Home</span>
+    </ion-tab-button>
+
+    <ion-tab-button tab="units" href="/tabs/units" layout="icon-top">
+      <span class="tab-icon-box"><img src="assets/illustrations/room.svg" alt=""></span>
+      <span class="tab-label">Kamar</span>
+    </ion-tab-button>
+
+    <ion-tab-button tab="billings" href="/tabs/billings" layout="icon-top">
+      <span class="tab-icon-box"><img src="assets/illustrations/billing.svg" alt=""></span>
+      <span class="tab-label">Tagihan</span>
+    </ion-tab-button>
+
+    <ion-tab-button tab="history" href="/tabs/history" layout="icon-top">
+      <span class="tab-icon-box with-badge"><img src="assets/illustrations/history.svg" alt=""><span class="tab-badge" *ngIf="notificationCount > 0">{{ notificationCount > 99 ? '99+' : notificationCount }}</span></span>
+      <span class="tab-label">Histori</span>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" href="/tabs/profile" layout="icon-top">
+      <span class="tab-icon-box"><img src="assets/illustrations/profile.svg" alt=""></span>
+      <span class="tab-label">Profil</span>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

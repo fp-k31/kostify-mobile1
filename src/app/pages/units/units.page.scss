@@ -1,0 +1,41 @@
+.search-card { padding: 12px; border-radius: 26px; background: var(--kostify-card); border: 1px solid var(--kostify-line); box-shadow: var(--kostify-shadow); }
+ion-searchbar { --background: #e7f7f4; --box-shadow: none; --border-radius: 18px; --placeholder-color: #b3a59b; --color: var(--kostify-text); padding: 0; }
+.filter-row { display: flex; gap: 10px; overflow-x: auto; padding: 12px 0 2px; }
+.filter-row button { flex: 0 0 auto; border: 1px solid var(--kostify-line); border-radius: 18px; padding: 11px 18px; color: #6b7f7c; background: #ffffff; font-weight: 900; }
+.filter-row button.active { color: #fff; border-color: var(--kostify-primary); background: var(--kostify-primary); }
+.status-row { padding-top: 14px; margin-bottom: 14px; }
+.property-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 2px 0 14px; }
+.property-card { min-width: 190px; border: 1px solid var(--kostify-line); border-radius: 22px; padding: 14px; text-align: left; background: var(--kostify-card); color: var(--kostify-text); box-shadow: 0 10px 24px rgba(6,78,75,.05); }
+.property-card strong { display: block; font-weight: 950; }
+.property-card span { display: block; margin-top: 5px; color: var(--kostify-muted); font-size: 12px; font-weight: 750; }
+.property-card.active { border-color: var(--kostify-primary); background: var(--kostify-primary-soft); }
+.unit-card { margin-bottom: 14px; padding: 16px; border-radius: 26px; background: var(--kostify-card); border: 1px solid var(--kostify-line); box-shadow: var(--kostify-shadow); }
+.unit-top { display: flex; justify-content: space-between; gap: 12px; }
+.property-name { margin: 0 0 6px; color: var(--kostify-primary); font-size: 12px; font-weight: 900; }
+.unit-top h3 { margin: 0; color: var(--kostify-text); font-size: 20px; font-weight: 950; letter-spacing: -.035em; }
+.unit-top p:not(.property-name) { margin: 6px 0 0; color: var(--kostify-muted); font-size: 13px; line-height: 1.35; font-weight: 650; }
+.status-chip { flex-shrink: 0; align-self: flex-start; border-radius: 999px; padding: 7px 11px; background: #e8f7f4; color: #6b7f7c; font-size: 11px; font-weight: 950; }
+.status-chip.available { background: #e6f3eb; color: var(--kostify-success); }
+.status-chip.booked { background: #e6f7f4; color: #0f766e; }
+.unit-spec { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.unit-spec span, .facilities span { border-radius: 999px; padding: 7px 10px; background: #eaf7f4; color: #6b7f7c; font-size: 12px; font-weight: 800; }
+.facilities { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.block-reason { margin: 12px 0 0; color: #bf4343; font-size: 13px; font-weight: 750; }
+.unit-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.unit-bottom strong { color: var(--kostify-text); font-size: 18px; font-weight: 950; }
+.unit-bottom small { color: var(--kostify-muted); font-size: 11px; }
+.unit-bottom button { border: 0; border-radius: 18px; padding: 13px 16px; background: var(--kostify-primary); color: #fff; font-weight: 950; }
+.unit-bottom button:disabled { background: #cfe4e0; color: #6b7f7c; }
+.booking-panel { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; padding: 16px; background: rgba(6,78,75,.3); }
+.booking-box { width: 100%; max-width: 520px; position: relative; padding: 22px; border-radius: 30px; background: #ffffff; box-shadow: 0 -18px 60px rgba(6,78,75,.22); }
+.close-btn { position: absolute; top: 14px; right: 14px; border: 0; border-radius: 14px; width: 38px; height: 38px; background: #e8f7f4; color: var(--kostify-text); }
+.booking-box h2 { margin: 0; color: var(--kostify-text); font-size: 24px; font-weight: 950; letter-spacing: -.04em; }
+.booking-box p { margin: 4px 0 14px; color: var(--kostify-muted); font-weight: 700; }
+.booking-box ion-item { --background: #eef9f7; --border-radius: 18px; border-radius: 18px; margin-bottom: 10px; }
+.booking-box ion-button { --background: var(--kostify-primary); --border-radius: 18px; height: 52px; }
+.unit-main-info { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.unit-visual { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 18px; display: grid; place-items: center; background: var(--kostify-soft); color: var(--kostify-primary); border: 1px solid var(--kostify-line); }
+.unit-visual ion-icon { font-size: 26px; }
+
+.unit-visual img { width: 36px; height: 36px; object-fit: contain; }
+.empty-illustration { display:block; width:74px; height:74px; margin:0 auto 10px; }

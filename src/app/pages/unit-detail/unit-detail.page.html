@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/units"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Kamar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg">
+  <div class="rk-page" *ngIf="unit">
+    <div class="rk-hero branded-hero">
+      <img src="assets/images/icon-foreground.png" alt="Kostify" class="rk-hero-logo">
+      <div>
+        <p class="rk-sub">{{ unit.unit_code }}</p>
+        <h1 class="rk-title">{{ unit.name }}</h1>
+        <p class="rk-sub">{{ unit.address }}</p>
+      </div>
+    </div>
+
+    <div class="rk-grid rk-3" style="margin-top:12px">
+      <div class="rk-card rk-stat"><span>Status</span><b>{{ unit.status }}</b></div>
+      <div class="rk-card rk-stat"><span>Luas</span><b>{{ unit.area }} m²</b></div>
+      <div class="rk-card rk-stat"><span>Lantai</span><b>{{ unit.floor }}</b></div>
+    </div>
+
+    <div class="rk-card" style="margin-top:12px">
+      <p class="rk-price">{{ rupiah(unit.price) }}/{{ unit.price_period }}</p>
+      <p style="color:#475569;line-height:1.5">{{ unit.description }}</p>
+      <div class="mini-actions">
+        <span class="rk-badge info" *ngFor="let f of unit.facilities">{{ f }}</span>
+      </div>
+    </div>
+
+    <div class="rk-card form-card" style="margin-top:12px">
+      <h3 class="section-title" style="margin-top:0">Ajukan Booking</h3>
+      <ion-item lines="none">
+        <label class="field-label">Mulai Sewa</label>
+        <ion-input type="date" [(ngModel)]="startDate" [min]="minDate"></ion-input>
+      </ion-item>
+      <ion-item lines="none">
+        <label class="field-label">Selesai Sewa</label>
+        <ion-input type="date" [(ngModel)]="endDate" [min]="startDate || minDate"></ion-input>
+      </ion-item>
+      <ion-button expand="block" class="rk-btn" [disabled]="unit.status !== 'available'" (click)="book()">
+        Ajukan Booking Kamar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

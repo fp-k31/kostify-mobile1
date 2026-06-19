@@ -1,0 +1,25 @@
+<ion-content [fullscreen]="true" class="welcome-bg">
+  <div class="welcome-wrap">
+    <div class="brand-card">
+      <img src="assets/images/icon-only.png" alt="Kostify">
+      <h1>Kostify</h1>
+      <p>Booking kos, tagihan, dan komplain dalam satu aplikasi.</p>
+    </div>
+
+    <div class="policy-card">
+      <img src="assets/illustrations/privacy.svg" alt="Privasi">
+      <span class="badge">Privasi</span>
+      <h2>Data digunakan untuk layanan kos</h2>
+      <p>Kostify memakai data akun, booking, tagihan, bukti pembayaran, dan komplain untuk menjalankan layanan. Data tidak dijual ke pihak ketiga.</p>
+
+      <div class="policy-points compact">
+        <div><b>✓</b><span>Reset password melalui email.</span></div>
+        <div><b>✓</b><span>Bukti pembayaran dikirim ke admin kos.</span></div>
+        <div><b>✓</b><span>Notifikasi untuk status penting.</span></div>
+      </div>
+
+      <a routerLink="/privacy-policy" class="privacy-link">Baca Kebijakan Privasi</a>
+      <button class="primary-btn" type="button" (click)="start()">Lanjut</button>
+    </div>
+  </div>
+</ion-content>

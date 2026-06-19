@@ -1,0 +1,46 @@
+.summary-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 12px; margin-bottom: 14px; }
+.summary-card, .bank-card, .billing-card { background: var(--kostify-card); border: 1px solid var(--kostify-line); border-radius: 26px; box-shadow: var(--kostify-shadow); }
+.summary-card { padding: 16px; }
+.summary-card span { display: block; color: var(--kostify-muted); font-size: 12px; font-weight: 850; }
+.summary-card strong { display: block; margin-top: 8px; color: var(--kostify-text); font-size: 21px; font-weight: 950; letter-spacing: -.035em; }
+.bank-card { padding: 18px; margin-bottom: 16px; background: linear-gradient(135deg, #064e4b, #075985); color: #fff; }
+.bank-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bank-top span { color: rgba(255,255,255,.68); font-size: 12px; font-weight: 800; }
+.bank-top h3 { margin: 4px 0 0; font-size: 20px; font-weight: 950; }
+.bank-top ion-icon { font-size: 32px; color: rgba(255,255,255,.82); }
+.account-number { margin: 14px 0 6px; padding: 13px 14px; border-radius: 18px; background: rgba(255,255,255,.1); font-size: 21px; font-weight: 950; letter-spacing: .06em; }
+.bank-card p, .bank-card small { color: rgba(255,255,255,.72); }
+.billing-card { padding: 16px; margin-bottom: 14px; }
+.billing-top { display: flex; justify-content: space-between; gap: 12px; }
+.billing-top h3 { margin: 0; color: var(--kostify-text); font-size: 18px; font-weight: 950; }
+.billing-top p, .period { margin: 5px 0 0; color: var(--kostify-muted); font-size: 12px; font-weight: 750; }
+.status-chip { flex-shrink: 0; align-self: flex-start; border-radius: 999px; padding: 7px 10px; font-size: 11px; font-weight: 950; background: var(--kostify-primary-soft); color: var(--kostify-primary); }
+.status-chip.paid { background: #e6f3eb; color: var(--kostify-success); }
+.status-chip.checking { background: #e6f7f4; color: #0f766e; }
+.status-chip.failed { background: #fde9e9; color: #bf4343; }
+.amount { margin-top: 14px; color: var(--kostify-text); font-size: 28px; font-weight: 950; letter-spacing: -.05em; }
+.payment-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 12px; border-radius: 18px; background: #e6f7f4; color: #0f766e; font-size: 13px; font-weight: 750; }
+.payment-note.failed { background: #fde9e9; color: #bf4343; }
+.proof-preview a { display: inline-block; margin-top: 10px; color: var(--kostify-primary); font-weight: 900; text-decoration: none; }
+.pay-actions ion-button, .manual-form ion-button { --background: var(--kostify-primary); --border-radius: 18px; height: 50px; margin-top: 12px; }
+.manual-form { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--kostify-line); }
+.form-info { display: grid; gap: 4px; margin-bottom: 12px; padding: 12px; border-radius: 18px; background: #eaf7f4; color: #6b7f7c; font-weight: 750; }
+.form-info b { color: var(--kostify-text); }
+.manual-form ion-item { --background: #eef9f7; --border-radius: 18px; margin-bottom: 10px; border-radius: 18px; }
+.upload-box { display: grid; place-items: center; gap: 7px; padding: 18px; border: 1.5px dashed var(--kostify-line); border-radius: 22px; background: #f4fbf9; text-align: center; color: #6b7f7c; font-weight: 850; }
+.upload-box input { display: none; }
+.upload-box ion-icon { font-size: 34px; color: var(--kostify-primary); }
+.upload-box small { color: var(--kostify-muted); font-weight: 650; }
+.proof-preview button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 14px;
+  background: #ecfdf5;
+  color: var(--kostify-primary);
+  font-size: 12px;
+  font-weight: 950;
+}
